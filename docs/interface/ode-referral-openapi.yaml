@@ -1,0 +1,595 @@
+openapi: 3.0.3
+info:
+  title: ODE referral interface (baseline from the OHIA FHIR test server)
+  version: 0.3.0-baseline
+  description: |
+    The **referral** interface as the OHIA FHIR test server implements it today, written as OpenAPI so an
+    engineer can read it. Claims submission is out of scope here.
+
+    **Status: informative baseline.** It is not generated from the IG's FSH and does not replace it. It exists so
+    the IG can be written from what a running server actually does. Where this file and the test server disagree,
+    the server's behavior is right and this file is the defect.
+
+    **FHIR is the payload, HTTP is the envelope.** A referral is a FHIR R4 `transaction` Bundle. The receiver
+    stores it, and when the Bundle carries an ARex manifest it **pulls** the images from the sender's ARex server.
+    Test-server-specific routes are tagged `test-server` and are not part of the interface the IG would specify.
+
+    **Interim authentication.** Every route except the ones marked open takes one shared bearer token. SMART
+    Backend Services at the FHIR base is the target and is not implemented. ARex routes use their own
+    short-lived tokens.
+
+    **No profile validation.** Resources are stored as sent; nothing here is a conformance result.
+  contact:
+    name: Oral Health Interoperability Alliance (OHIA)
+    url: https://oralhealthalliance.net
+servers:
+  - url: https://{host}
+    description: Server root. Never include /fhir in the host.
+    variables:
+      host:
+        default: server.example.org
+tags:
+  - name: capability
+    description: Discovery
+  - name: referral
+    description: Deliver a referral and read or update its ServiceRequest and Task
+  - name: arex
+    description: Image and document retrieval (ARex draft v0.2.0)
+  - name: test-server
+    description: Routes the test server adds around the interface (receipts); informative only
+security:
+  - sharedBearer: []
+paths:
+  /fhir/metadata:
+    get:
+      tags: [capability]
+      operationId: getCapabilityStatement
+      summary: CapabilityStatement
+      description: >
+        Open (no token). A draft statement of the capability the server is going for; `rest.documentation`
+        separates what is implemented today from the target.
+      security: []
+      responses:
+        '200':
+          description: CapabilityStatement, FHIR 4.0.1
+          content:
+            application/fhir+json:
+              schema: { type: object }
+  /fhir:
+    post:
+      tags: [referral]
+      operationId: storeTransaction
+      summary: Store a transaction Bundle (no image pull)
+      description: >
+        Stores the Bundle in the FHIR store. It does **not** start an ARex image pull; use the receive route
+        below for that. Bodies up to 100 MB pass the front door.
+      requestBody:
+        required: true
+        content:
+          application/fhir+json:
+            schema: { $ref: '#/components/schemas/TransactionBundle' }
+      responses:
+        '200': { $ref: '#/components/responses/TransactionResponse' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /fhir/ServiceRequest/{id}:
+    get:
+      tags: [referral]
+      operationId: readServiceRequest
+      summary: Read a referral (ServiceRequest)
+      parameters: [{ $ref: '#/components/parameters/id' }]
+      responses:
+        '200':
+          description: A directional referral ServiceRequest
+          content:
+            application/fhir+json:
+              schema: { $ref: '#/components/schemas/ReferralServiceRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /fhir/ServiceRequest:
+    get:
+      tags: [referral]
+      operationId: searchServiceRequest
+      summary: Search referrals
+      parameters:
+        - { $ref: '#/components/parameters/referralIdentifier' }
+        - { $ref: '#/components/parameters/count' }
+      responses:
+        '200': { $ref: '#/components/responses/SearchBundle' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /fhir/Task/{id}:
+    get:
+      tags: [referral]
+      operationId: readTask
+      summary: Read the referral Task (workflow state)
+      parameters: [{ $ref: '#/components/parameters/id' }]
+      responses:
+        '200':
+          description: The referral Task
+          content:
+            application/fhir+json:
+              schema: { $ref: '#/components/schemas/ReferralTask' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [referral]
+      operationId: updateTask
+      summary: Update the referral Task (accept, schedule, complete...)
+      description: Create-or-update with the client's own id is allowed. No transition rules are enforced by the server.
+      parameters: [{ $ref: '#/components/parameters/id' }]
+      requestBody:
+        required: true
+        content:
+          application/fhir+json:
+            schema: { $ref: '#/components/schemas/ReferralTask' }
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/fhir+json:
+              schema: { $ref: '#/components/schemas/ReferralTask' }
+        '201': { description: 'Created' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /fhir/Task:
+    get:
+      tags: [referral]
+      operationId: searchTask
+      summary: Search referral Tasks
+      parameters:
+        - { $ref: '#/components/parameters/referralIdentifier' }
+        - { $ref: '#/components/parameters/count' }
+      responses:
+        '200': { $ref: '#/components/responses/SearchBundle' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /ode/receive/{useCase}:
+    post:
+      tags: [referral, test-server]
+      operationId: receiveReferral
+      summary: Deliver a referral and have its images collected
+      description: |
+        The receiving endpoint. Stores the Bundle exactly as received, answers at once, then **pulls the
+        manifest's images from the sender's ARex server** in the background and records the result in a
+        receipt (see `/ode/receipts/{id}`). The answer does not wait for the pull.
+
+        Limits on the pull: 20 objects, 10 MB per object, 50 MB per receipt. Every content URL must be
+        `https`, public, and on the sender's ARex base origin; redirects are never followed.
+
+        When *this server sends* a referral to a partner, it POSTs the same kind of Bundle to the partner's
+        registered FHIR base URL. Any `2xx` accepts.
+      parameters:
+        - name: useCase
+          in: path
+          required: true
+          schema: { type: string, enum: [uc03, uc04a, uc07] }
+          description: "`uc03` normally arrives through the HIE seat (`/hie/connie/fhir`) instead."
+        - name: wait
+          in: query
+          schema: { type: boolean, default: false }
+          description: Wait for the pull and return the finished receipt as plain JSON. For scripts only.
+      requestBody:
+        required: true
+        description: A `transaction` Bundle with at least one entry, up to 10 MB.
+        content:
+          application/fhir+json:
+            schema: { $ref: '#/components/schemas/TransactionBundle' }
+          application/json:
+            schema: { $ref: '#/components/schemas/TransactionBundle' }
+      responses:
+        '200':
+          description: HAPI's `transaction-response` Bundle (or the receipt with `wait=true`).
+          headers:
+            Link:
+              schema: { type: string }
+              description: '`<.../ode/receipts/{id}>; rel="receipt"`'
+            X-Receipt-Id:
+              schema: { type: string }
+          content:
+            application/fhir+json:
+              schema: { type: object }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '413': { description: 'Body over 10 MB' }
+        '415': { description: 'Content-Type is not application/json or application/fhir+json' }
+        '422':
+          description: Not a transaction Bundle, or unknown use case. Nothing was stored.
+          content:
+            application/fhir+json:
+              schema: { $ref: '#/components/schemas/OperationOutcome' }
+        '502':
+          description: The FHIR store refused the Bundle. Nothing was pulled; `diagnostics` says why.
+          content:
+            application/fhir+json:
+              schema: { $ref: '#/components/schemas/OperationOutcome' }
+  /ode/receipts/{id}:
+    get:
+      tags: [test-server]
+      operationId: getReceipt
+      summary: The result of a receive and its image pull
+      description: >
+        Check `state` first. A failed pull is a **result**, not an HTTP error: read `findings` and `objects`.
+      parameters: [{ $ref: '#/components/parameters/id' }]
+      responses:
+        '200':
+          description: The receipt
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Receipt' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { description: 'No such receipt' }
+  /arex/.well-known/smart-configuration:
+    get:
+      tags: [arex]
+      operationId: arexDiscovery
+      summary: ARex discovery
+      security: []
+      responses:
+        '200':
+          description: Discovery document
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ArexDiscovery' }
+  /arex/jwks.json:
+    get:
+      tags: [arex]
+      operationId: arexPublicKey
+      summary: This server's public key
+      description: Public half only. Senders register it before this server pulls from them.
+      security: []
+      responses:
+        '200':
+          description: JWK set
+          content:
+            application/jwk-set+json:
+              schema: { type: object }
+  /arex/auth/token:
+    post:
+      tags: [arex]
+      operationId: arexToken
+      summary: Token for exactly one manifest
+      description: |
+        SMART Backend Services style: `client_credentials` with a signed client assertion (`private_key_jwt`).
+        OpenAPI 3.0 cannot express `private_key_jwt`, so the assertion rules are stated here.
+
+        Assertion header `alg` is `RS384` (RSA 2048 bits or more) or `ES384` (P-384) with a `kid`. Claims: `iss`
+        and `sub` are the client id; `aud` is the `token_endpoint` URL **exactly**; `exp` is in the future and at
+        most 5 minutes ahead (30 seconds of skew tolerated); `jti` is unique. Each assertion works **once**.
+
+        A token opens one manifest and its objects, lasts **300 seconds**, and is held in memory (a restart
+        invalidates it). The `authorization_details` type value `arex-manifest` is this server's own choice.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [grant_type, client_assertion_type, client_assertion, authorization_details]
+              properties:
+                grant_type: { type: string, enum: [client_credentials] }
+                client_assertion_type:
+                  type: string
+                  enum: ['urn:ietf:params:oauth:client-assertion-type:jwt-bearer']
+                client_assertion: { type: string, description: The signed JWT }
+                authorization_details:
+                  type: string
+                  description: 'JSON array with exactly one object: [{"type":"arex-manifest","manifest":"<manifest id>"}]'
+                scope:
+                  type: string
+                  description: Space-separated subset of `system/List.rs system/Binary.r`. Default both.
+      responses:
+        '200':
+          description: Access token
+          headers:
+            Cache-Control: { schema: { type: string, example: no-store } }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ArexToken' }
+        '400':
+          description: >
+            `invalid_request` (authorization_details missing or not one arex-manifest), `invalid_grant` (manifest
+            unknown, someone else's, expired or retracted: identical on purpose), `invalid_scope`, or
+            `unsupported_grant_type`.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ArexError' }
+        '401':
+          description: >
+            `invalid_client`. The same answer for every assertion failure (unknown client, key, algorithm,
+            audience, expiry, replayed `jti`), on purpose.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ArexError' }
+  /arex/List/{id}:
+    get:
+      tags: [arex]
+      operationId: arexReadManifest
+      summary: Read the manifest
+      security: [{ arexToken: ['system/List.rs'] }]
+      parameters: [{ $ref: '#/components/parameters/id' }]
+      responses:
+        '200':
+          description: The manifest (profile arex-manifest)
+          content:
+            application/fhir+json:
+              schema: { $ref: '#/components/schemas/ArexManifest' }
+        '401': { description: 'No token, an unknown token, or one past 300 seconds' }
+        '404': { description: 'Not found, not yours, expired or retracted. It never says which (never 403).' }
+  /arex/List:
+    get:
+      tags: [arex]
+      operationId: arexSearchManifest
+      summary: Find the manifest by the referral id
+      security: [{ arexToken: ['system/List.rs'] }]
+      parameters:
+        - name: arex-manifest-transaction-identifier
+          in: query
+          required: true
+          schema: { type: string, example: 'urn:ohia:referral-id|REF-2026-UC07-001' }
+      responses:
+        '200': { $ref: '#/components/responses/SearchBundle' }
+        '400': { description: 'Parameter missing' }
+        '401': { description: 'Token problem' }
+  /arex/Binary/{id}:
+    get:
+      tags: [arex]
+      operationId: arexReadObject
+      summary: Fetch one object
+      description: >
+        Raw bytes with the declared content type by default; a FHIR `Binary` with base64 `data` when `Accept` is
+        `application/fhir+json`. `Range: bytes=a-b` is supported. The receiver MUST check the SHA-256 digest
+        and size from the content entry.
+      security: [{ arexToken: ['system/Binary.r'] }]
+      parameters:
+        - { $ref: '#/components/parameters/id' }
+        - name: Range
+          in: header
+          schema: { type: string, example: 'bytes=0-1023' }
+      responses:
+        '200':
+          description: The object
+          content:
+            '*/*': { schema: { type: string, format: binary } }
+        '206': { description: 'Partial content' }
+        '401': { description: 'Token problem' }
+        '404': { description: 'Not found or not yours (never 403)' }
+        '416': { description: 'Bad or unsatisfiable Range' }
+components:
+  securitySchemes:
+    sharedBearer:
+      type: http
+      scheme: bearer
+      description: >
+        Interim. One shared token. Send `Authorization: Bearer <token>` with a capital `B`; lowercase `bearer`
+        is rejected. Target: SMART Backend Services.
+    arexToken:
+      type: oauth2
+      description: Short-lived ARex token from /arex/auth/token; scoped to one manifest.
+      flows:
+        clientCredentials:
+          tokenUrl: /arex/auth/token
+          scopes:
+            'system/List.rs': Read and search the manifest
+            'system/Binary.r': Read objects
+  parameters:
+    id:
+      name: id
+      in: path
+      required: true
+      schema: { type: string }
+    count:
+      name: _count
+      in: query
+      schema: { type: integer, minimum: 0 }
+    referralIdentifier:
+      name: identifier
+      in: query
+      description: The referral id, as `urn:ohia:referral-id|<value>`. The server defines no separate `referral-id` search parameter.
+      schema: { type: string, example: 'urn:ohia:referral-id|REF-2026-UC07-001' }
+  responses:
+    Unauthorized:
+      description: 'No token, a wrong token, or `bearer` in lowercase. `WWW-Authenticate: Bearer`.'
+      content:
+        application/fhir+json:
+          schema: { $ref: '#/components/schemas/OperationOutcome' }
+    NotFound:
+      description: Not found
+      content:
+        application/fhir+json:
+          schema: { $ref: '#/components/schemas/OperationOutcome' }
+    TransactionResponse:
+      description: A `transaction-response` Bundle
+      content:
+        application/fhir+json:
+          schema: { type: object }
+    SearchBundle:
+      description: A `searchset` Bundle
+      content:
+        application/fhir+json:
+          schema: { type: object }
+  schemas:
+    OperationOutcome:
+      type: object
+      properties:
+        resourceType: { type: string, enum: [OperationOutcome] }
+        issue:
+          type: array
+          items:
+            type: object
+            properties:
+              severity: { type: string }
+              code: { type: string }
+              diagnostics: { type: string }
+    Coding:
+      type: object
+      properties:
+        system: { type: string }
+        code: { type: string }
+        display: { type: string }
+    CodeableConcept:
+      type: object
+      properties:
+        coding: { type: array, items: { $ref: '#/components/schemas/Coding' } }
+        text: { type: string }
+    Reference:
+      type: object
+      properties:
+        reference: { type: string, example: 'ServiceRequest/servicerequest-referral' }
+        display: { type: string }
+    Identifier:
+      type: object
+      properties:
+        system: { type: string, example: 'urn:ohia:referral-id' }
+        value: { type: string }
+    TransactionBundle:
+      type: object
+      required: [resourceType, type, entry]
+      description: >
+        A referral package: each entry is a `PUT` of one resource. The UC07 interaction 1 sample has 41 entries:
+        the referral ServiceRequest and Task; Patient, RelatedPerson, practitioners, organizations, locations and
+        endpoints; coverage; clinical resources (Condition, MedicationStatement, Observation, Procedure,
+        Encounter, DiagnosticReport, ImagingStudy); a payer-notification Communication; and the ARex manifest
+        List, its content-entry DocumentReferences and Provenance.
+      properties:
+        resourceType: { type: string, enum: [Bundle] }
+        type: { type: string, enum: [transaction] }
+        entry:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            properties:
+              fullUrl: { type: string }
+              resource: { type: object }
+              request:
+                type: object
+                properties:
+                  method: { type: string, enum: [PUT, POST] }
+                  url: { type: string }
+    ReferralServiceRequest:
+      type: object
+      description: >
+        One of three directional profiles, named by `meta.profile`: `ode-medical-to-dental-referral`,
+        `ode-dental-to-dental-referral` or `ode-dental-to-medical-referral`, all under
+        `https://oralhealthalliance.net/fhir/StructureDefinition/`. Each is coded for the world the **receiving
+        clinician** acts and bills in: where a medical party receives, ICD-10-CM `reasonCode` and CPT/HCPCS `code`
+        are must-support and CDT is not; dental-to-dental makes CDT `code` must-support, with SNODENT as
+        should-support. The server does not validate any of this.
+      properties:
+        resourceType: { type: string, enum: [ServiceRequest] }
+        meta:
+          type: object
+          properties:
+            profile: { type: array, items: { type: string } }
+        identifier:
+          type: array
+          description: The referral id, system `urn:ohia:referral-id`. It is the loop key across all resources.
+          items: { $ref: '#/components/schemas/Identifier' }
+        status: { type: string, example: active }
+        intent: { type: string, example: order }
+        category: { type: array, items: { $ref: '#/components/schemas/CodeableConcept' } }
+        priority: { type: string, enum: [routine, urgent, asap, stat] }
+        code: { $ref: '#/components/schemas/CodeableConcept' }
+        reasonCode: { type: array, items: { $ref: '#/components/schemas/CodeableConcept' } }
+        subject: { $ref: '#/components/schemas/Reference' }
+        requester: { $ref: '#/components/schemas/Reference' }
+        performer: { type: array, items: { $ref: '#/components/schemas/Reference' } }
+        supportingInfo: { type: array, items: { $ref: '#/components/schemas/Reference' } }
+        bodySite: { type: array, items: { $ref: '#/components/schemas/CodeableConcept' } }
+    ReferralTask:
+      type: object
+      description: >
+        Profile `ode-referral-task`, the workflow object and source of truth for state. `focus` points at the
+        ServiceRequest. `status` is the FHIR Task status; `businessStatus` carries the granular axis from
+        `http://ohia-codes.org/CodeSystem/ode-referral-sub-status` (for example `referral-sent`).
+      properties:
+        resourceType: { type: string, enum: [Task] }
+        identifier: { type: array, items: { $ref: '#/components/schemas/Identifier' } }
+        status: { type: string, example: in-progress }
+        businessStatus: { $ref: '#/components/schemas/CodeableConcept' }
+        intent: { type: string, example: order }
+        code: { $ref: '#/components/schemas/CodeableConcept' }
+        focus: { $ref: '#/components/schemas/Reference' }
+        requester: { $ref: '#/components/schemas/Reference' }
+        owner: { $ref: '#/components/schemas/Reference' }
+        output: { type: array, items: { type: object } }
+    ArexManifest:
+      type: object
+      description: >
+        A `List` with profile `http://fhir.onyxhealth.io/us/arex/StructureDefinition/arex-manifest`. Extensions:
+        `arex-expires` (instant), `arex-requires-access-token`, and `arex-transaction-context` with the
+        `businessIdentifier` (the referral id) and the `requestingOrganization`. `status` must be `current` for a
+        receiver to continue. `entry[].item` references the content entries.
+      properties:
+        resourceType: { type: string, enum: [List] }
+        status: { type: string, enum: [current, retired, entered-in-error] }
+        mode: { type: string, enum: [snapshot] }
+        subject: { $ref: '#/components/schemas/Reference' }
+        entry:
+          type: array
+          items:
+            type: object
+            properties:
+              item: { $ref: '#/components/schemas/Reference' }
+    ArexContentEntry:
+      type: object
+      description: >
+        A `DocumentReference` with profile `arex-content-entry`: `content[0].attachment` has `url` (an ARex
+        `/Binary/` URL on the sender's server), `contentType`, `size`, and the SHA-256 digest in the
+        `arex-digest` extension.
+      properties:
+        resourceType: { type: string, enum: [DocumentReference] }
+    ArexDiscovery:
+      type: object
+      properties:
+        issuer: { type: string }
+        token_endpoint: { type: string }
+        grant_types_supported: { type: array, items: { type: string } }
+        token_endpoint_auth_methods_supported: { type: array, items: { type: string } }
+        token_endpoint_auth_signing_alg_values_supported: { type: array, items: { type: string } }
+        scopes_supported: { type: array, items: { type: string } }
+        authorization_details_types_supported: { type: array, items: { type: string } }
+    ArexToken:
+      type: object
+      properties:
+        access_token: { type: string }
+        token_type: { type: string, example: bearer }
+        expires_in: { type: integer, example: 300 }
+        scope: { type: string }
+        authorization_details: { type: array, items: { type: object } }
+    ArexError:
+      type: object
+      properties:
+        error: { type: string, example: invalid_client }
+        error_description: { type: string }
+    Receipt:
+      type: object
+      properties:
+        id: { type: string }
+        state:
+          type: string
+          enum: [pending, complete, failed, interrupted]
+          description: "`complete` means finished, successfully or not: read `findings` and `objects`."
+        useCase: { type: string }
+        referralId: { type: string }
+        manifestId: { type: string }
+        accepted: { type: boolean }
+        hapiEntries: { type: integer }
+        sender: { type: string, description: The ARex base derived from the content URLs }
+        tokenEndpoint: { type: string }
+        stoppedBecause: { type: string }
+        steps: { type: array, items: { type: object } }
+        findings:
+          type: array
+          items:
+            type: object
+            properties:
+              code: { type: string, example: DIGEST_MISMATCH }
+              message: { type: string }
+        objects:
+          type: array
+          items:
+            type: object
+            properties:
+              status:
+                type: string
+                description: "`saved`, `digest-mismatch`, `size-mismatch`, `refused`, `not-pulled` or `http-<status>`"
+              viewable: { type: boolean }
+              kind: { type: string }
