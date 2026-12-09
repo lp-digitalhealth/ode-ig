@@ -1,0 +1,16 @@
+%% How the four OHIA repositories relate (the 360X bridge is optional)
+flowchart LR
+  IG["ode-ig<br/>the standard: FSH profiles,<br/>interface baseline"]:::ig
+  DATA["ohia-test-data<br/>fixtures and image payloads"]:::data
+  SRV["ohia-fhir-test-server<br/>reference server:<br/>HAPI, receive, receipts, ARex"]:::srv
+  TEST["ohia-facade-tester<br/>exercises the server"]:::test
+  BR["ode-360x-adapter<br/>360X to ODE bridge"]:::opt
+  IG -- informs --> SRV
+  DATA -- feeds --> SRV
+  TEST -- exercises --> SRV
+  BR -. optional .-> SRV
+  classDef ig fill:#EDE9FE,stroke:#7C3AED,color:#0F172A
+  classDef data fill:#DBEAFE,stroke:#2563EB,color:#0F172A
+  classDef srv fill:#DCFCE7,stroke:#15803D,color:#0F172A
+  classDef test fill:#FFEDD5,stroke:#EA580C,color:#0F172A
+  classDef opt fill:#F1F5F9,stroke:#64748B,stroke-dasharray:4 3,color:#0F172A

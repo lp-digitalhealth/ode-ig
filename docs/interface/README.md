@@ -30,3 +30,15 @@
 1. The `authorization_details` type value `arex-manifest` is the test server's own choice. It needs agreement or a registered value.
 2. The search parameter for a referral id is `identifier=urn:ohia:referral-id|<value>`; the IG may want a dedicated parameter.
 3. Which routes belong in the IG's CapabilityStatement, and which (`/ode/receive`, `/ode/receipts`) are test-server conveniences.
+
+## Diagrams
+
+Mermaid sources, rendered with `mmdc` (they all render). They back the engineering briefing deck.
+
+| File | Shows |
+|---|---|
+| `repos.mmd` | How the four repositories relate |
+| `architecture.mmd` | Test server components and routes |
+| `referral-flow.mmd` | A referral delivered, then the ARex image pull |
+| `arex-token-flow.mmd` | ARex token, manifest and object retrieval |
+| `bridge-cases.mmd` | The 360X bridge's three attachment cases (optional) |

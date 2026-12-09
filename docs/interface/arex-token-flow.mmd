@@ -1,0 +1,11 @@
+%% ARex retrieval: one token opens one manifest for 300 seconds
+sequenceDiagram
+  participant R as Receiver
+  participant A as ARex server
+  R->>A: POST /arex/auth/token (client_credentials, signed assertion, authorization_details)
+  A-->>R: access_token (300 s, one manifest)
+  R->>A: GET /arex/List/{id}
+  A-->>R: manifest (content entries with arex-digest)
+  R->>A: GET /arex/Binary/{id} (Range supported)
+  A-->>R: bytes, receiver checks SHA-256
+  Note over R,A: Unknown, foreign, expired or retracted: 404, never 403
