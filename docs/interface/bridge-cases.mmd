@@ -1,0 +1,11 @@
+%% The 360X bridge's three attachment cases (optional appendix)
+flowchart LR
+  subgraph C1["Case 1: inbound 360X with media"]
+    A1["360X message"] --> B1["bridge extracts media"] --> D1["ARex manifest published"]
+  end
+  subgraph C2["Case 2: outbound, embed"]
+    A2["ODE referral + manifest"] --> B2["bridge pulls via ARex"] --> D2["image embedded in 360X"]
+  end
+  subgraph C3["Case 3: outbound, link"]
+    A3["ODE referral + manifest"] --> B3["bridge mints capability link"] --> D3["pulls via ARex on click"]
+  end

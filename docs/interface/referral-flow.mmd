@@ -1,0 +1,14 @@
+%% A referral delivered to the test server, and the image pull that follows
+sequenceDiagram
+  participant S as Sender
+  participant R as Receiver (test server)
+  participant A as Sender's ARex
+  S->>R: POST /ode/receive/uc07 (transaction Bundle, Bearer token)
+  R-->>S: 200 + Link: receipt
+  R->>A: token request (private_key_jwt)
+  A-->>R: 300 s token
+  R->>A: GET List, then GET Binary per object
+  A-->>R: manifest and objects (verify SHA-256 and size)
+  S->>R: GET /ode/receipts/{id}
+  R-->>S: state, findings, objects
+  Note over R,A: Limits: 20 objects, 10 MB each, 50 MB total. https only, sender's origin, no redirects.

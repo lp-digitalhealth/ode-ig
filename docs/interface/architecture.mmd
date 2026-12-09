@@ -1,0 +1,8 @@
+%% Test server architecture. Auth is one shared bearer token (interim).
+flowchart LR
+  C["Client"] -->|"HTTPS + Bearer token"| CADDY["Caddy"]
+  CADDY -->|"/fhir, /hie/connie/fhir"| HAPI["HAPI FHIR R4"]
+  HAPI --> PG[("PostgreSQL")]
+  CADDY -->|"/ode/receive, /ode/receipts,<br/>/arex, /ode/tests"| FACADE["Facade<br/>Java 21 / Spring Boot"]
+  FACADE -->|"store Bundle"| HAPI
+  FACADE -. "pull images (ARex)" .-> SENDER["Sender's ARex server"]
