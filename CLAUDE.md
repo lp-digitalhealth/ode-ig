@@ -147,7 +147,11 @@ profile gated by conditional invariants.
   `ODEInextricableLinkageCategoryVS`), `linkedCoveredService`, `linkingDiagnosis`, `attestation`.
   Wired onto `ODEMedicalToDentalReferral` and `ODEOralClaim`.
 - Invariant: `billingRail = dental-for-medical ⇒ ODEInextricableLinkage present`: an **error on
-  claims** (`ode-linkage-1`), only a **warning on referrals** (`ode-linkage-2`).
+  claims and on referrals** (`ode-linkage-1`). It binds the sender; a receiver may still ignore both.
+- **On a referral they are eligibility data, not billing** (owner, 2026-12-21): they tell the
+  receiver whether the patient is eligible for the requested service (traditional Medicare with no
+  dental insurance: the linked examination is covered). They stay on the referral when claims move
+  out. The sender SHOULD state the rail when known.
 - **Extensions must be ignorable** (owner, 2026-12-21): on referrals they stay optional, non-MS and
   never modifier extensions; a receiver may ignore them and must not reject for them. Define no
   modifier extensions.

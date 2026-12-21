@@ -4,10 +4,10 @@ Id: ode-referral-servicerequest
 Title: "ODE Referral ServiceRequest (base)"
 Description: "What every ODE referral request carries, whatever its direction. Inherits US Core ServiceRequest. The referral workflow conforms to HL7 Clinical Order Workflows through the ODE Referral Task; this request is the authorization, and only its placer changes it."
 * ^abstract = true
-* obeys ode-linkage-2
+* obeys ode-linkage-1
 * extension contains ODEBillingRail named billingRail 0..1 and ODEInextricableLinkage named inextricableLinkage 0..1
-* extension[billingRail] ^short = "Optional: anticipated billing rail (SHOULD be populated when known). A receiver may ignore it"
-* extension[inextricableLinkage] ^short = "Optional; SHOULD be present when the anticipated rail is dental-for-medical. A receiver may ignore it"
+* extension[billingRail] ^short = "Optional eligibility data: the benefit the referrer expects the service to fall under. A sender SHOULD populate it when known; a receiver may ignore it"
+* extension[inextricableLinkage] ^short = "Optional eligibility data: the covered medical service this dental service is linked to. A sender SHALL send it when the rail is dental-for-medical; a receiver may ignore it"
 * identifier MS
 * identifier ^slicing.discriminator.type = #value
 * identifier ^slicing.discriminator.path = "system"

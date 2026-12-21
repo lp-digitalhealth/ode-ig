@@ -83,18 +83,37 @@ linking diagnosis for billing, for example) it may be assigned by a medical auth
 service between the dental system and the payer. No dental-authored profile in this guide
 requires an ICD-10-CM code.
 
+### Eligibility for the requested service
+
+A referral is only useful if the patient can receive the service it asks for. Which benefit pays
+for a dental service decides that, so the referrer says what it knows. This guide defines two
+extensions for it:
+
+- [ODEBillingRail](StructureDefinition-ode-billing-rail.html): the benefit the referrer expects the
+  requested service to fall under (dental benefit, dental service under the medical benefit,
+  medical professional, or durable medical equipment).
+- [ODEInextricableLinkage](StructureDefinition-ode-inextricable-linkage.html): the covered medical
+  service that the dental service is inextricably linked to (42 CFR 411.15(i)(3)).
+
+For example, a patient on traditional Medicare with no dental insurance is still eligible for the
+dental examination before a kidney transplant, because that examination is inextricably linked to
+a covered medical service. Without the two extensions the receiving practice sees a patient with
+no dental cover and cannot tell that the examination is covered.
+
+These extensions are eligibility data for the referral. They are not a claim and do not depend on
+the optional [claims section](claims.html).
+
+- A sender SHOULD state the rail when it knows it, and MAY omit it when it does not.
+- A sender that states the rail `dental-for-medical` SHALL also send the linkage. A referral that
+  states that rail without it is in error (`ode-linkage-1`).
+
 ### Extensions can be ignored
 
-This guide defines two extensions, [ODEBillingRail](StructureDefinition-ode-billing-rail.html) and
-[ODEInextricableLinkage](StructureDefinition-ode-inextricable-linkage.html). On a referral both are
-optional, neither is Must Support, and neither is a modifier extension. They carry billing context
-(the rail the referrer anticipates, and the covered medical service a dental service is linked to,
-42 CFR 411.15(i)(3)); they never change the meaning of the referral.
+On a referral both extensions are optional, neither is Must Support, and neither is a modifier
+extension. They never change the meaning of the referral.
 
-- A sender MAY omit them.
 - A receiver MAY ignore them, and SHALL NOT reject a referral because they are present or absent.
-- When a sender states the rail `dental-for-medical`, it SHOULD also send the linkage; a validator
-  reports a warning, not an error, when it is missing.
+- A receiver that does not use them loses nothing else in the referral.
 
 This guide defines no modifier extensions.
 
