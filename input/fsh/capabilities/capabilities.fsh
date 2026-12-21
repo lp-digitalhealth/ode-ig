@@ -41,7 +41,7 @@ Usage: #definition
 * format[0] = #json
 * imports = "http://hl7.org/fhir/us/core/CapabilityStatement/us-core-server"
 * rest.mode = #server
-* rest.documentation = "A fulfiller accepts a referral transaction Bundle and answers with a transaction-response Bundle, or an OperationOutcome on failure. It SHALL NOT reject a Bundle because it carries resources this guide does not profile. It updates the coordination Task and never the placer's ServiceRequest."
+* rest.documentation = "A fulfiller accepts a referral transaction Bundle and answers with a transaction-response Bundle, or an OperationOutcome on failure. It SHALL NOT reject a Bundle because it carries resources this guide does not profile. It updates the coordination Task and never the placer's ServiceRequest. The fulfiller treats the referral request it received as a read-only copy; it may be an intermediary acting for a practice whose own software does not speak FHIR."
 * rest.interaction.code = #transaction
 * rest.resource[0].type = #ServiceRequest
 * rest.resource[=].supportedProfile[0] = Canonical(ODEMedicalToDentalReferral)
@@ -68,7 +68,7 @@ Usage: #definition
 * kind = #operation
 * experimental = false
 * date = "2026-12-21"
-* description = "Submit a claim for adjudication. Modeled on the Da Vinci PAS Claim/$submit operation: the input is one ODE Claim Bundle; the output is a Bundle whose first entry is the ClaimResponse, or an OperationOutcome when the Bundle cannot be processed."
+* description = "Submit a claim for adjudication. Modeled on the Da Vinci PAS Claim/$submit operation: the input is one ODE Claim Bundle; the output is a Bundle whose first entry is the ClaimResponse, or an OperationOutcome when the Bundle cannot be processed. Optional: claims submission is a convenience outside this guide's referral scope, and the X12 837 transaction is the master record of a claim."
 * code = #submit
 * system = false
 * type = true
@@ -96,7 +96,7 @@ Usage: #definition
 * status = #draft
 * experimental = false
 * date = "2026-12-21"
-* description = "Requirements for a system that submits ODE claims."
+* description = "Requirements for a system that submits ODE claims. Optional: claims submission is a convenience outside this guide's referral scope, and the X12 837 transaction is the master record of a claim."
 * kind = #requirements
 * fhirVersion = #4.0.1
 * format[0] = #json
@@ -117,7 +117,7 @@ Usage: #definition
 * status = #draft
 * experimental = false
 * date = "2026-12-21"
-* description = "Requirements for a system that receives ODE claims and routes them by billing rail."
+* description = "Requirements for a system that receives ODE claims and routes them by billing rail. Optional: claims submission is a convenience outside this guide's referral scope, and the X12 837 transaction is the master record of a claim."
 * kind = #requirements
 * fhirVersion = #4.0.1
 * format[0] = #json

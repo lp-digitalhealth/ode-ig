@@ -6,10 +6,12 @@ Oral Health Data Exchange (ODE) FHIR R4 Implementation Guide, published by the O
 
 **Draft 0.1.0, authored and building (2026-12-21).** FSH is the only source. SUSHI compiles it with 0 errors and 0 warnings; the HL7 IG Publisher builds the site and the `ohia.ode` package with 0 errors and 0 broken links. Nothing is published yet: the `https://oralhealthalliance.net/fhir` addresses do not resolve on the web.
 
-| Interface | Artifacts |
+**Scope: referrals.** The project scope approved by HL7 covers referrals only. The claims-submission section is an optional convenience; the X12 837 transaction is the master record of a claim, and no system needs the claims section to conform.
+
+| Section | Artifacts |
 |---|---|
 | Referral | `ODEReferralServiceRequest` (abstract) and three directional profiles, `ODEReferralTask` and `ODEReferralCancellationTask` (both on HL7 Clinical Order Workflows), `ODEOralEvaluationReport`, `ODEMedicationList`, placer and fulfiller capability statements |
-| Claims submission | `ODEClaimBase` (abstract), `ODEOralClaim`, `ODEProfessionalClaim`, `ODEInstitutionalClaim`, `ODEClaimBundle`, the `Claim/$submit` operation, submitter and receiver capability statements |
+| Claims submission (**optional**, outside the approved scope) | `ODEClaimBase` (abstract), `ODEOralClaim`, `ODEProfessionalClaim`, `ODEInstitutionalClaim`, `ODEClaimBundle`, the `Claim/$submit` operation, submitter and receiver capability statements |
 | Shared | `ODEBillingRail` and `ODEInextricableLinkage` extensions; four code systems and seven value sets under `http://ohia-codes.org` |
 
 | Path | What it is |
