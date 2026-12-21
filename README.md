@@ -46,7 +46,7 @@ Open `output/qa.html` for the result. The package is `output/package.tgz`.
 
 ## Known state of the test data against this guide
 
-The 37 referral and Task fixtures in `ohia-test-data` that claim an ODE profile were validated against the built package on 2026-12-21 (terminology server off): 28 pass, 9 fail. The 9 are data problems to fix in `ohia-test-data` (a wrong tooth display, an `ode-tooth` extension this guide replaces with a coding, and Tasks that use an example-domain code system), not changes this guide should absorb.
+The referral and Task fixtures in `ohia-test-data` that claim an ODE profile were validated against the built package on 2026-12-21 (terminology server off). On that repository's `main`, 9 fail: a wrong tooth display, an `ode-tooth` extension this guide replaces with a coding, and Tasks that use an example-domain code system. With the fixes proposed in `ohia-test-data` issue 66 (not merged at the time of writing), all 44 pass.
 
 ## Related repositories
 

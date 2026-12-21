@@ -148,6 +148,6 @@ expands the list.**
 
 ## Next tasks
 
-- Fix the nine failing fixtures in `ohia-test-data` (see `README.md`), then re-validate.
+- Get the `ohia-test-data` fixture fixes merged (its issue 66; see `README.md`).
 - Check the linkage category list against the rule text; settle the outcome-code wording with ADA.
 - Flesh out the professional and institutional claim scaffolds; profile the `$submit` response.
