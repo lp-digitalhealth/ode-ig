@@ -1,13 +1,21 @@
 The Oral Health Data Exchange (ODE) guide defines how medical and dental systems exchange
-referrals and submit claims for dental services, on FHIR R4. It is published by the Oral Health
-Interoperability Alliance (OHIA). This is a draft: nothing here has been balloted.
+referrals on FHIR R4. It is published by the Oral Health Interoperability Alliance (OHIA). This is
+a draft: nothing here has been balloted.
 
-### What the guide defines
+### Scope
 
-| Interface | What it covers | Where to read |
-|---|---|---|
-| Referral | Three directional referral requests, a coordination Task that follows HL7 Clinical Order Workflows (COW), a cancellation request, and an oral evaluation report | [Referral exchange](referral.html) |
-| Claims submission | Claim profiles split by claim type, a claim Bundle and a `Claim/$submit` operation, for dental services billed to dental or medical benefits | [Claims submission](claims.html) |
+**The scope of this guide is referrals.** The project scope approved by HL7 for this work covers
+referrals only, and conformance to this guide means conformance to the referral interface.
+
+The guide also contains a claims-submission section. It is **optional and outside the approved
+scope**: a convenience for partners who want to pass claim content as FHIR. The X12 837
+transaction is the master record of a claim. No system needs to support the claims section to
+conform to this guide.
+
+| Section | Status | What it covers | Where to read |
+|---|---|---|---|
+| Referral | **In scope; the guide's conformance requirements** | Three directional referral requests, a coordination Task that follows HL7 Clinical Order Workflows (COW), a cancellation request, and an oral evaluation report | [Referral exchange](referral.html) |
+| Claims submission | **Optional convenience; outside the approved scope** | Claim profiles split by claim type, a claim Bundle and a `Claim/$submit` operation | [Claims submission](claims.html) |
 
 ### What it builds on
 

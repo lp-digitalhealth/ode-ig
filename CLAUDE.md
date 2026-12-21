@@ -43,12 +43,27 @@ Decisions taken while building, which override older text elsewhere:
   an error. Build commands are below and in `README.md`.
 - Not yet checked: the inextricable-linkage category list against the text of 42 CFR 411.15(i)(3).
 
+**HL7 QA, and what HL7's own template would still require (tried 2026-12-21).** The guide builds
+with the generic template (`fhir.base.template`): 0 errors. A trial build with HL7's publishing
+template (`hl7.fhir.template`) stops before QA, in this order: the package id must start with
+`hl7.`; the publisher contact must be an HL7 work group address
+(`http://www.hl7.org/Special/committees/...`). Publishing through HL7 would also move the canonical
+to an `hl7.org/fhir` address. These are the owner's and HL7's facts to supply (package id, sponsoring
+work group, canonical); do not guess them. Until then "passes HL7 QA" means: IG Publisher
+`qa.html` with 0 errors under the generic template.
+
 `docs/ODE-COW-CLAIMS-IMPLEMENTATION-PLAN.md` was written for another repository; see its note.
 
-The IG has two interfaces:
-- **Referral** — `ServiceRequest` (three directional profiles) over an HL7 **Clinical Order
+**Scope: referrals only.** The project scope statement approved by HL7 covers referrals only
+(owner, 2026-12-21). Claims submission is COMPLETELY optional: a convenience, outside that scope.
+The X12 837 transaction is the master record of a claim. Never present the claim profiles as
+required for conformance or as the system of record, and do not let claims work delay or shape
+the referral interface.
+
+The IG has one in-scope interface and one optional section:
+- **Referral** (in scope) — `ServiceRequest` (three directional profiles) over an HL7 **Clinical Order
   Workflows (COW)** `Task` backbone.
-- **Claims submission** — split `Claim` profiles + a `$submit` operation, for dental-for-medical
+- **Claims submission** (optional convenience) — split `Claim` profiles + a `$submit` operation, for dental-for-medical
   billing (837D/837P/837I generated downstream by a separate translator, not here).
 
 ## Build & validate — run after every change
@@ -99,7 +114,10 @@ the address mismatch as an error.
 - `ODEDentalToMedicalReferral` — `reasonCode[icd10]` optional (never required of a dentist), `code.coding[cpt|hcpcs]` MS, `snodent`
   optional, screening/finding result MS in `supportingInfo`.
 
-## Claims submission — split profiles, not a union profile
+## Claims submission (optional) — split profiles, not a union profile
+
+Optional and out of the approved scope (see "Scope" above). The rules here apply only to systems
+that choose to use it.
 
 Learn the CARIN lesson: enforce completeness **structurally**, per type — do NOT build one union
 profile gated by conditional invariants.
@@ -123,7 +141,12 @@ profile gated by conditional invariants.
   ServiceRequest, same Coverage). Sub-extensions: `coveredServiceCategory` (from
   `ODEInextricableLinkageCategoryVS`), `linkedCoveredService`, `linkingDiagnosis`, `attestation`.
   Wired onto `ODEMedicalToDentalReferral` and `ODEOralClaim`.
-- Invariant: `billingRail = dental-for-medical ⇒ ODEInextricableLinkage present`.
+- Invariant: `billingRail = dental-for-medical ⇒ ODEInextricableLinkage present`: an **error on
+  claims** (`ode-linkage-1`), only a **warning on referrals** (`ode-linkage-2`).
+- **Extensions must be ignorable** (owner, 2026-12-21): on referrals they stay optional, non-MS and
+  never modifier extensions; a receiver may ignore them and must not reject for them. Define no
+  modifier extensions.
+- **Must pass HL7's own QA** (IG Publisher `qa.html`): 0 errors is the bar for every change.
 
 ## Don't invent
 
@@ -150,4 +173,5 @@ expands the list.**
 
 - Get the `ohia-test-data` fixture fixes merged (its issue 66; see `README.md`).
 - Check the linkage category list against the rule text; settle the outcome-code wording with ADA.
-- Flesh out the professional and institutional claim scaffolds; profile the `$submit` response.
+- Low priority (optional section): the professional and institutional claim scaffolds and the
+  `$submit` response.

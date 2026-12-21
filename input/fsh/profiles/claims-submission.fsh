@@ -15,7 +15,7 @@ Profile: ODEClaimBase
 Parent: Claim
 Id: ode-claim-base
 Title: "ODE Claim (base)"
-Description: "What every ODE claim carries, whatever its type. Base FHIR Claim (US Core has no Claim profile). It holds the shared slice definitions and the billing rail actually used, which decides where the claim is routed. The X12 837 transactions are produced downstream by a separate translator and are not reproduced here."
+Description: "What every ODE claim carries, whatever its type. Base FHIR Claim (US Core has no Claim profile). It holds the shared slice definitions and the billing rail actually used, which decides where the claim is routed. The X12 837 transactions are produced downstream by a separate translator and are not reproduced here. Optional: claims submission is a convenience outside this guide's referral scope, and the X12 837 transaction is the master record of a claim."
 * ^abstract = true
 * obeys ode-claim-1 and ode-linkage-1
 * extension contains ODEBillingRail named billingRail 1..1 MS and ODEInextricableLinkage named inextricableLinkage 0..1 MS
@@ -57,7 +57,7 @@ Profile: ODEOralClaim
 Parent: ODEClaimBase
 Id: ode-oral-claim
 Title: "ODE Oral Claim"
-Description: "An oral claim for dental services billed to a medical benefit (downstream: X12 837D). Required here, structurally: an ICD-10-CM diagnosis that links the dental service to the covered medical service, the KX modifier on each service line, the tooth, and a CPT or HCPCS code beside the CDT code. The diagnosis code is assigned at billing time by a coding service or biller; it is not expected in the dentist's clinical record."
+Description: "An oral claim for dental services billed to a medical benefit (downstream: X12 837D). Required here, structurally: an ICD-10-CM diagnosis that links the dental service to the covered medical service, the KX modifier on each service line, the tooth, and a CPT or HCPCS code beside the CDT code. The diagnosis code is assigned at billing time by a coding service or biller; it is not expected in the dentist's clinical record. Optional: claims submission is a convenience outside this guide's referral scope, and the X12 837 transaction is the master record of a claim."
 * type = $claimType#oral
 * extension[inextricableLinkage] 1..1
 * diagnosis ^slicing.discriminator.type = #pattern
@@ -94,7 +94,7 @@ Profile: ODEProfessionalClaim
 Parent: ODEClaimBase
 Id: ode-professional-claim
 Title: "ODE Professional Claim"
-Description: "A professional claim (downstream: X12 837P). Scaffold on the base: the universal core plus a CPT or HCPCS code on each service line."
+Description: "A professional claim (downstream: X12 837P). Scaffold on the base: the universal core plus a CPT or HCPCS code on each service line. Optional: claims submission is a convenience outside this guide's referral scope, and the X12 837 transaction is the master record of a claim."
 * type = $claimType#professional
 * item.productOrService.coding ^slicing.discriminator.type = #value
 * item.productOrService.coding ^slicing.discriminator.path = "system"
@@ -107,7 +107,7 @@ Profile: ODEInstitutionalClaim
 Parent: ODEClaimBase
 Id: ode-institutional-claim
 Title: "ODE Institutional Claim"
-Description: "An institutional claim (downstream: X12 837I). Scaffold on the base. If inpatient and outpatient requirements diverge, split this into two profiles; do not add conditional invariants."
+Description: "An institutional claim (downstream: X12 837I). Scaffold on the base. If inpatient and outpatient requirements diverge, split this into two profiles; do not add conditional invariants. Optional: claims submission is a convenience outside this guide's referral scope, and the X12 837 transaction is the master record of a claim."
 * type = $claimType#institutional
 * facility MS
 * item.revenue MS
@@ -116,7 +116,7 @@ Profile: ODEClaimBundle
 Parent: Bundle
 Id: ode-claim-bundle
 Title: "ODE Claim Bundle"
-Description: "The Bundle submitted to Claim/$submit: the claim first, then every resource it references. Modeled on the Da Vinci PAS request Bundle. Resources this guide does not profile may be included."
+Description: "The Bundle submitted to Claim/$submit: the claim first, then every resource it references. Modeled on the Da Vinci PAS request Bundle. Resources this guide does not profile may be included. Optional: claims submission is a convenience outside this guide's referral scope, and the X12 837 transaction is the master record of a claim."
 * type = #collection
 * timestamp 1..1 MS
 * entry 1..* MS

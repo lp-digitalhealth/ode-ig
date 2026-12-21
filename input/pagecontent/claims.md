@@ -1,3 +1,12 @@
+<div markdown="1" class="stu-note">
+**This section is optional.** Claims submission is outside the project scope approved by HL7 for
+this guide, which covers referrals only. It is offered as a convenience. The X12 837 transaction
+is the master record of a claim; a FHIR claim exchanged under this section is a copy of, or an
+input to, that transaction and never replaces it. No system needs to support anything on this
+page to conform to this guide. The rules below (including each "SHALL") apply only to systems
+that choose to use this section.
+</div>
+
 ### Scope
 
 A submitter posts one [claim Bundle](StructureDefinition-ode-claim-bundle.html) to

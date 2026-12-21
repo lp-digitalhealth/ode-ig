@@ -58,13 +58,20 @@ linking diagnosis for billing, for example) it may be assigned by a medical auth
 service between the dental system and the payer. No dental-authored profile in this guide
 requires an ICD-10-CM code.
 
-### Billing rail and inextricable linkage
+### Extensions can be ignored
 
-A referral may carry the **anticipated** billing rail
-([ODEBillingRail](StructureDefinition-ode-billing-rail.html)). When the rail is
-`dental-for-medical`, the referral SHALL also carry
-[ODEInextricableLinkage](StructureDefinition-ode-inextricable-linkage.html), which names the
-covered medical service the dental service is linked to (42 CFR 411.15(i)(3)).
+This guide defines two extensions, [ODEBillingRail](StructureDefinition-ode-billing-rail.html) and
+[ODEInextricableLinkage](StructureDefinition-ode-inextricable-linkage.html). On a referral both are
+optional, neither is Must Support, and neither is a modifier extension. They carry billing context
+(the rail the referrer anticipates, and the covered medical service a dental service is linked to,
+42 CFR 411.15(i)(3)); they never change the meaning of the referral.
+
+- A sender MAY omit them.
+- A receiver MAY ignore them, and SHALL NOT reject a referral because they are present or absent.
+- When a sender states the rail `dental-for-medical`, it SHOULD also send the linkage; a validator
+  reports a warning, not an error, when it is missing.
+
+This guide defines no modifier extensions.
 
 ### Other content sent with a referral
 
