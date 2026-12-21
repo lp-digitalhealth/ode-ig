@@ -4,32 +4,49 @@ Oral Health Data Exchange (ODE) FHIR R4 Implementation Guide, published by the O
 
 ## Status
 
-**Scaffolding only.** The repository holds the SUSHI and IG Publisher set-up and one placeholder profile. The guide's profiles, extensions and terminology have not been authored here yet.
+**Draft 0.1.0, authored and building (2026-12-21).** FSH is the only source. SUSHI compiles it with 0 errors and 0 warnings; the HL7 IG Publisher builds the site and the `ohia.ode` package with 0 errors and 0 broken links. Nothing is published yet: the `https://oralhealthalliance.net/fhir` addresses do not resolve on the web.
+
+| Interface | Artifacts |
+|---|---|
+| Referral | `ODEReferralServiceRequest` (abstract) and three directional profiles, `ODEReferralTask` and `ODEReferralCancellationTask` (both on HL7 Clinical Order Workflows), `ODEOralEvaluationReport`, `ODEMedicationList`, placer and fulfiller capability statements |
+| Claims submission | `ODEClaimBase` (abstract), `ODEOralClaim`, `ODEProfessionalClaim`, `ODEInstitutionalClaim`, `ODEClaimBundle`, the `Claim/$submit` operation, submitter and receiver capability statements |
+| Shared | `ODEBillingRail` and `ODEInextricableLinkage` extensions; four code systems and seven value sets under `http://ohia-codes.org` |
 
 | Path | What it is |
 |---|---|
-| `sushi-config.yaml` | The guide's identity (`ohia.ode`, draft 0.1.0) and dependencies: US Core 6.1.0 and HL7 Clinical Order Workflows 1.0.0-ballot |
-| `input/fsh/patient.fsh` | The SUSHI starter sample, to be replaced |
-| `input/pagecontent/index.md` | The home page stub |
-| `_genonce.sh`, `_updatePublisher.sh` (and `.bat`) | The standard IG Publisher scripts |
-| [`CLAUDE.md`](CLAUDE.md) | The intended design and the authoring rules, with a "Current state" section |
-| [`docs/ODE-COW-CLAIMS-IMPLEMENTATION-PLAN.md`](docs/ODE-COW-CLAIMS-IMPLEMENTATION-PLAN.md) | A work plan written for the guide's earlier source repository; read the note at its top |
+| `sushi-config.yaml` | Identity (`ohia.ode`), dependencies (US Core 6.1.0, COW 1.0.0-ballot), pages, menu, and the `special-url` list for the terminology addresses |
+| `input/fsh/` | `aliases.fsh`, `terminology/`, `extensions/`, `profiles/` (`referral.fsh`, `workflow.fsh`, `claims-submission.fsh`), `capabilities/`, `examples/` |
+| `input/pagecontent/` | Narrative pages: home, referral exchange, claims submission, conformance notes and known gaps, downloads |
+| [`CLAUDE.md`](CLAUDE.md) | The design and the authoring rules |
+| [`docs/ODE-COW-CLAIMS-IMPLEMENTATION-PLAN.md`](docs/ODE-COW-CLAIMS-IMPLEMENTATION-PLAN.md) | An older work plan written for the guide's earlier source repository; read the note at its top |
 
 ## Build
+
+Needs Node.js 20+ (SUSHI), Java 17+ (IG Publisher) and Ruby with Jekyll.
+
+```bash
+npm install -g fsh-sushi
+```
 
 ```bash
 sushi .
 ```
 
+Download the IG Publisher to a folder **outside** this repository (the Publisher reports an error if it finds its own jar or build scripts inside the guide's folder), then:
+
 ```bash
-./_updatePublisher.sh
+curl -L -o ../publisher.jar https://github.com/HL7/fhir-ig-publisher/releases/latest/download/publisher.jar
 ```
 
 ```bash
-./_genonce.sh
+java -Xmx4g -jar ../publisher.jar -ig . -trust-template fhir.base.template
 ```
 
-Needs Node.js (SUSHI), Java (IG Publisher) and Ruby with Jekyll. See `CLAUDE.md` for versions.
+Open `output/qa.html` for the result. The package is `output/package.tgz`.
+
+## Known state of the test data against this guide
+
+The 37 referral and Task fixtures in `ohia-test-data` that claim an ODE profile were validated against the built package on 2026-12-21 (terminology server off): 28 pass, 9 fail. The 9 are data problems to fix in `ohia-test-data` (a wrong tooth display, an `ode-tooth` extension this guide replaces with a coding, and Tasks that use an example-domain code system), not changes this guide should absorb.
 
 ## Related repositories
 
