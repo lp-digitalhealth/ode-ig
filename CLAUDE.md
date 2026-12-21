@@ -5,7 +5,25 @@ Oral Health Interoperability Alliance (OHIA). **FSH is the only source of truth*
 HL7 IG Publisher generate everything else (the site, the StructureDefinitions/ValueSets, the NPM
 package). There is no hand-maintained OpenAPI/Swagger/crosswalk to keep in sync.
 
-The IG has two interfaces:
+## Current state (2026-12-21): read this first
+
+**Almost none of what this file describes exists in this repository yet.** The rest of this file states
+the intended design and the authoring rules to follow when building it.
+
+| Exists today | Does not exist yet |
+|---|---|
+| `sushi-config.yaml` with the IG identity and the two dependencies (US Core 6.1.0, COW 1.0.0-ballot) | Every profile, extension, ValueSet, CodeSystem, CapabilityStatement, OperationDefinition and invariant named below |
+| `input/fsh/patient.fsh`: the SUSHI starter sample (`MyPatient`, `PatientExample`), a placeholder to delete | `input/fsh/aliases.fsh` |
+| `input/pagecontent/index.md`, `ig.ini`, the IG Publisher scripts (`_genonce.sh`, `_updatePublisher.sh`) | Any published package: the `ode-*` profile addresses used by `ohia-test-data` do not resolve |
+
+- `docs/ODE-COW-CLAIMS-IMPLEMENTATION-PLAN.md` was written for another repository
+  (`ohia-fhirr4-scratchpad`, where the guide's earlier source lives). See the note at its top
+  before following it here.
+- `sushi .` was run on 2026-12-21 (via `npx fsh-sushi`): 0 errors, 0 warnings, one profile and one
+  instance (the starter sample). The terminology-canonical warning described below does not appear
+  yet because no terminology is defined. The IG Publisher was not run.
+
+The IG is intended to have two interfaces:
 - **Referral** — `ServiceRequest` (three directional profiles) over an HL7 **Clinical Order
   Workflows (COW)** `Task` backbone.
 - **Claims submission** — split `Claim` profiles + a `$submit` operation, for dental-for-medical
@@ -15,7 +33,7 @@ The IG has two interfaces:
 
 ```bash
 sushi .          # compile FSH -> fsh-generated/  (must be clean)
-./_build.sh      # full IG Publisher build -> output/  (open output/qa.html)
+./_genonce.sh    # full IG Publisher build -> output/  (open output/qa.html); run ./_updatePublisher.sh once first
 ```
 
 - Toolchain: Node.js 20+ (SUSHI), Java 17 (IG Publisher), Ruby + Jekyll (site render).
@@ -100,7 +118,8 @@ expands the list.**
   contract (the CapabilityStatement / a generated OpenAPI). **Claims submission is NOT bridged by
   360X** — FHIR→837 is a separate translator. Coverage, billing-rail, and linkage **never travel in
   360X v2** — they are FHIR-only (lossless on FHIR, loss-noted outbound).
-- Phased work plan: `docs/ODE-COW-CLAIMS-IMPLEMENTATION-PLAN.md`.
+- Phased work plan: `docs/ODE-COW-CLAIMS-IMPLEMENTATION-PLAN.md` (written for the earlier source
+  repository; see "Current state" above).
 
 ## First tasks
 
