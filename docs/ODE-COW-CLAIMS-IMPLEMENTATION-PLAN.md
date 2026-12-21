@@ -1,5 +1,22 @@
 # ODE IG + 360X Adapter — Implementation Plan (COW basing, claims submission, EOB removal)
 
+> **Read before using this plan in `ode-ig` (note added 2026-12-21).** This plan was written for
+> `ohia-fhirr4-scratchpad`, where the guide's source lived under `/interfaces` in four synchronized
+> views. It has not been rewritten for this repository. Here:
+>
+> - Paths beginning `interfaces/` do not exist. FSH lives in `input/fsh/`, and there is no OpenAPI,
+>   Swagger page, Markdown view or crosswalk to keep in parity (`CLAUDE.md`: FSH is the only source).
+>   Phase 2 therefore has nothing to act on in this repository.
+> - Phase 1 assumes existing FSH to change (`claims.fsh`, `workflow.fsh`, `terminology.fsh`,
+>   `aliases.fsh`, an `ODEDentalClaim` profile to delete). None of it is in this repository, which
+>   holds only the SUSHI starter sample. The two dependencies the plan adds or removes are already as
+>   the plan wants them in `sushi-config.yaml` (COW present, CARIN Blue Button absent).
+> - Whether the guide's source moves here from the scratchpad repository is the owner's decision and
+>   is not recorded.
+>
+> The design decisions (D1 to D4) and the profile designs still state the intent. A plan for this
+> repository is separate work.
+
 **Audience:** Claude Code, executing across two repos.
 **Repos:**
 - `ohia-fhirr4-scratchpad` — the ODE IG, under `/interfaces`, in four synchronized views.

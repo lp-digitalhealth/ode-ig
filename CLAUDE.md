@@ -5,6 +5,46 @@ Oral Health Interoperability Alliance (OHIA). **FSH is the only source of truth*
 HL7 IG Publisher generate everything else (the site, the StructureDefinitions/ValueSets, the NPM
 package). There is no hand-maintained OpenAPI/Swagger/crosswalk to keep in sync.
 
+## Current state (2026-12-21): read this first
+
+**The guide is authored here and builds.** `sushi .`: 0 errors, 0 warnings. IG Publisher 3.0.11:
+0 errors, 0 broken links (warnings remain: template `onload` handlers, OID suggestions, the
+unresolvable `urn:ohia:referral-id`, US Core 6.1.0 not being the latest). Nothing is published; the
+canonical addresses do not resolve on the web.
+
+| Area | Files |
+|---|---|
+| Aliases | `input/fsh/aliases.fsh` |
+| Terminology | `input/fsh/terminology/terminology.fsh` |
+| Extensions and the linkage invariant | `input/fsh/extensions/extensions.fsh` |
+| Referral requests | `input/fsh/profiles/referral.fsh` |
+| Tasks, oral evaluation report | `input/fsh/profiles/workflow.fsh` |
+| Claims, claim Bundle, medication list | `input/fsh/profiles/claims-submission.fsh` |
+| Capability statements, `$submit` | `input/fsh/capabilities/capabilities.fsh` |
+| Examples (one or more per profile) | `input/fsh/examples/examples.fsh` |
+| Pages | `input/pagecontent/` (index, referral, claims, conformance, downloads) |
+
+Decisions taken while building, which override older text elsewhere:
+
+- **COW is a constraint:** the guide may extend COW, never conflict with it. The referral request is
+  changed only by the placer (who completes or revokes it); the fulfiller reports on the Task and
+  returns results in `Task.output`.
+- **Tooth is a standard coding** in `bodySite.coding` (ADA Universal Tooth Designation System), not
+  an extension.
+- **No dental-authored profile requires ICD-10-CM.** Diagnosis coding may be added by a medical
+  author or a coding service. So `ODEDentalToMedicalReferral.reasonCode[icd10]` is optional.
+- **`ODEDentalToDentalReferral.code.coding[cdt]` is 1..\*** (the test data sends more than one).
+- **The word "clearance" is not used.** The dental side returns `ODEOralEvaluationReport`, whose
+  conclusion code reports findings (no findings, treatment complete, treatment pending).
+- **No dental-claim (EOB) profile.** An ExplanationOfBenefit may travel as unprofiled optional
+  payload; receivers must not reject it.
+- **The oral prior-authorization profile stays in `ohia-fhir-test-server`**; the guide only mentions it.
+- **`_genonce`/`_updatePublisher` scripts were removed**: the Publisher reports committed copies as
+  an error. Build commands are below and in `README.md`.
+- Not yet checked: the inextricable-linkage category list against the text of 42 CFR 411.15(i)(3).
+
+`docs/ODE-COW-CLAIMS-IMPLEMENTATION-PLAN.md` was written for another repository; see its note.
+
 The IG has two interfaces:
 - **Referral** — `ServiceRequest` (three directional profiles) over an HL7 **Clinical Order
   Workflows (COW)** `Task` backbone.
@@ -15,12 +55,15 @@ The IG has two interfaces:
 
 ```bash
 sushi .          # compile FSH -> fsh-generated/  (must be clean)
-./_build.sh      # full IG Publisher build -> output/  (open output/qa.html)
+java -Xmx4g -jar ../publisher.jar -ig . -trust-template fhir.base.template   # -> output/ (open output/qa.html)
 ```
 
+Keep `publisher.jar` outside this folder. Every `http://ohia-codes.org` CodeSystem and ValueSet
+address must also be listed under `special-url` in `sushi-config.yaml`, or the Publisher reports
+the address mismatch as an error.
+
 - Toolchain: Node.js 20+ (SUSHI), Java 17 (IG Publisher), Ruby + Jekyll (site render).
-- The **one expected SUSHI warning** is the terminology-canonical mismatch (see below). Everything
-  else should be resolved. `output/qa.html` is the IG Publisher feedback loop — drive toward zero
+- SUSHI should be clean (the explicit `^url` on terminology produces no SUSHI warning in practice). `output/qa.html` is the IG Publisher feedback loop — drive toward zero
   errors.
 
 ## Dependencies (`sushi-config.yaml`)
@@ -39,8 +82,8 @@ sushi .          # compile FSH -> fsh-generated/  (must be clean)
   decision D1's default; do not reparent the ServiceRequests onto COW without an explicit decision).
 - **Aliases are global** — add to `input/fsh/aliases.fsh`, never inline.
 - **Terminology namespace:** CodeSystems/ValueSets set an explicit `^url` under
-  `http://ohia-codes.org`, while the IG canonical is `https://oralhealthalliance.net/fhir`. SUSHI
-  warns about the mismatch — **intentional, do not "fix" it.**
+  `http://ohia-codes.org`, while the IG canonical is `https://oralhealthalliance.net/fhir`. The
+  mismatch is **intentional, do not "fix" it**; list each address under `special-url`.
 - **IP boundaries:** CDT is ADA-licensed — reference the system URI (`http://www.ada.org/cdt`),
   **never enumerate codes**. Same rule for X12 837 mappings and X12 code systems — reference, never
   reproduce.
@@ -51,9 +94,9 @@ sushi .          # compile FSH -> fsh-generated/  (must be clean)
 ## Directional coding — keep these three referral profiles' slices intact
 
 - `ODEMedicalToDentalReferral` — `reasonCode[icd10]` MS, `code.coding[cpt|hcpcs]` MS, no CDT.
-- `ODEDentalToDentalReferral` — `code.coding[cdt]` MS, `code.coding[snodent]` optional (SHOULD),
-  `bodySite.extension[tooth]` **1..1 MS**.
-- `ODEDentalToMedicalReferral` — `reasonCode[icd10]` MS, `code.coding[cpt|hcpcs]` MS, `snodent`
+- `ODEDentalToDentalReferral` — `code.coding[cdt]` 1..* MS, `code.coding[snodent]` optional (SHOULD),
+  `bodySite.coding[tooth]` **1..1 MS**.
+- `ODEDentalToMedicalReferral` — `reasonCode[icd10]` optional (never required of a dentist), `code.coding[cpt|hcpcs]` MS, `snodent`
   optional, screening/finding result MS in `supportingInfo`.
 
 ## Claims submission — split profiles, not a union profile
@@ -100,9 +143,11 @@ expands the list.**
   contract (the CapabilityStatement / a generated OpenAPI). **Claims submission is NOT bridged by
   360X** — FHIR→837 is a separate translator. Coverage, billing-rail, and linkage **never travel in
   360X v2** — they are FHIR-only (lossless on FHIR, loss-noted outbound).
-- Phased work plan: `docs/ODE-COW-CLAIMS-IMPLEMENTATION-PLAN.md`.
+- Phased work plan: `docs/ODE-COW-CLAIMS-IMPLEMENTATION-PLAN.md` (written for the earlier source
+  repository; see "Current state" above).
 
-## First tasks
+## Next tasks
 
-Read this file and `docs/ODE-COW-CLAIMS-IMPLEMENTATION-PLAN.md`, then work the plan phase by
-phase. Small commits; run `sushi .` after each change; iterate against `output/qa.html`.
+- Get the `ohia-test-data` fixture fixes merged (its issue 66; see `README.md`).
+- Check the linkage category list against the rule text; settle the outcome-code wording with ADA.
+- Flesh out the professional and institutional claim scaffolds; profile the `$submit` response.

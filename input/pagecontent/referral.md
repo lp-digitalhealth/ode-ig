@@ -1,0 +1,81 @@
+### Actors
+
+| Actor | Role | Requirements |
+|---|---|---|
+| Placer | Creates the referral and hosts it | [ODE Referral Placer](CapabilityStatement-ode-referral-placer.html) |
+| Fulfiller | Accepts or declines the referral, does the work, reports back | [ODE Referral Fulfiller](CapabilityStatement-ode-referral-fulfiller.html) |
+
+### The three directions
+
+| Direction | Profile | Service coding | Reason coding | Tooth |
+|---|---|---|---|---|
+| Medical to dental | [ODEMedicalToDentalReferral](StructureDefinition-ode-medical-to-dental-referral.html) | CPT or HCPCS when one applies, otherwise text | ICD-10-CM, must support | Not required |
+| Dental to dental | [ODEDentalToDentalReferral](StructureDefinition-ode-dental-to-dental-referral.html) | CDT, at least one; SNODENT should be sent when known | Not required | Required |
+| Dental to medical | [ODEDentalToMedicalReferral](StructureDefinition-ode-dental-to-medical-referral.html) | CPT or HCPCS when one applies, otherwise text | ICD-10-CM optional | Not required |
+
+All three share [ODEReferralServiceRequest](StructureDefinition-ode-referral-servicerequest.html):
+a referral identifier in the system `urn:ohia:referral-id`, `intent` of `order`, and the SNOMED CT
+category for a referral to a specialist.
+
+### Who writes what
+
+This follows COW and is a rule of this guide, not a preference:
+
+- The referral request (ServiceRequest) is changed **only by the placer**. The placer sets it to
+  `completed` or `revoked`. A fulfiller SHALL NOT update it.
+- The fulfiller reports progress on the **coordination Task**
+  ([ODEReferralTask](StructureDefinition-ode-referral-task.html)): `Task.status` for the workflow
+  state and `Task.businessStatus` for the referral sub-status.
+- The fulfiller returns results in `Task.output`, pointing at the resource that carries the result.
+
+### Status
+
+`Task.status` uses the FHIR Task states as COW describes them. `Task.businessStatus` is bound
+(extensible) to [ODE Referral Sub-Status](ValueSet-ode-referral-sub-status.html), which includes
+the COW business-status codes and adds the referral steps OHIA partners track (received,
+appointment confirmed, no-show, prior authorization approved, interim and final outcome).
+
+### Cancelling
+
+- Before the fulfiller has started: the placer sets the coordination Task to `cancelled` and the
+  referral request to `revoked`.
+- After the fulfiller has started: the placer SHALL send a
+  [cancellation request Task](StructureDefinition-ode-referral-cancellation-task.html) (code
+  `abort`) whose focus is the coordination Task. The fulfiller accepts or rejects it.
+
+### Reporting the result of an oral evaluation
+
+When a medical team asks for an oral evaluation before a procedure, the dental provider returns
+an [ODEOralEvaluationReport](StructureDefinition-ode-oral-evaluation-report.html). Its conclusion
+code says what was found: no findings, findings with treatment complete, or findings with
+treatment pending. The report states findings. It is not a recommendation on whether the medical
+procedure should go ahead; that decision stays with the medical team.
+
+### Diagnosis coding is not required of dental software
+
+Dental systems are not required to hold ICD-10-CM codes. Where a diagnosis code is needed (the
+linking diagnosis for billing, for example) it may be assigned by a medical author or by a coding
+service between the dental system and the payer. No dental-authored profile in this guide
+requires an ICD-10-CM code.
+
+### Billing rail and inextricable linkage
+
+A referral may carry the **anticipated** billing rail
+([ODEBillingRail](StructureDefinition-ode-billing-rail.html)). When the rail is
+`dental-for-medical`, the referral SHALL also carry
+[ODEInextricableLinkage](StructureDefinition-ode-inextricable-linkage.html), which names the
+covered medical service the dental service is linked to (42 CFR 411.15(i)(3)).
+
+### Other content sent with a referral
+
+A referral Bundle may carry resources this guide does not profile, such as an
+ExplanationOfBenefit showing dental benefits used. A fulfiller SHALL NOT reject a Bundle for that
+reason. Such content is optional payload: this guide sets no rules for it and does not depend on
+the guides that define it. A [medication list](StructureDefinition-ode-medication-list.html) is
+profiled here because partners already exchange it.
+
+### Prior authorization
+
+Prior authorization for oral services is outside this guide. The OHIA test server publishes its
+own request profile for that purpose (`ohia-pas-oral-pa-claim`), built on Da Vinci PAS; it is
+maintained with the test server, not here.
