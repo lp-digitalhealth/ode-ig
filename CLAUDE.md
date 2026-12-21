@@ -29,6 +29,11 @@ Decisions taken while building, which override older text elsewhere:
 - **COW is a constraint:** the guide may extend COW, never conflict with it. The referral request is
   changed only by the placer (who completes or revokes it); the fulfiller reports on the Task and
   returns results in `Task.output`.
+- **The referral is pushed as a copy** (owner, 2026-12-21). A dental practice system cannot
+  realistically read the referral from the referrer's server, and COW's hosting rule applies only
+  "where FHIR servers are prevalent and ... discoverable". The receiver treats the copy as
+  read-only; the fulfiller may be an intermediary (vendor cloud, HIE, 360X bridge). The test server
+  checks this (`RCV-5.6`) and `ohia-test-data` documents it.
 - **Tooth is a standard coding** in `bodySite.coding` (ADA Universal Tooth Designation System), not
   an extension.
 - **No dental-authored profile requires ICD-10-CM.** Diagnosis coding may be added by a medical

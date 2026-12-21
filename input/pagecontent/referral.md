@@ -17,6 +17,31 @@ All three share [ODEReferralServiceRequest](StructureDefinition-ode-referral-ser
 a referral identifier in the system `urn:ohia:referral-id`, `intent` of `order`, and the SNOMED CT
 category for a referral to a specialist.
 
+### How the referral reaches the receiver
+
+**The referral is pushed as a copy.** The placer sends the referral request and its coordination
+Task together in one Bundle. The two sides track the exchange by the shared referral identifier
+(`urn:ohia:referral-id`).
+
+Why it is pushed, and not read from the placer's server: HL7 Clinical Order Workflows requires the
+source-of-truth request to stay on the originator's FHIR server "in circumstances where FHIR
+servers are prevalent and where resources are discoverable". That is not the situation in
+dental-medical referral. Many referrers (a medical record system that exchanges referrals by 360X,
+for example) expose no FHIR server, and a dental practice system cannot be expected to hold
+credentials for, and read from, every referrer that might send it a patient. Clinical Order
+Workflows also describes sending the Task and a copy of the request together and relying on
+identifiers; this guide uses that pattern.
+
+- The placer's own system remains the source of truth for the referral, in whatever form it keeps it.
+- The fulfiller SHALL treat the referral request it received as read-only.
+- The placer MAY send an updated copy of its own referral (for example with status `completed` or
+  `revoked`).
+- **The fulfiller may be an intermediary.** A vendor's cloud service, a health information
+  exchange or a 360X bridge may act as the fulfiller on behalf of a practice whose own software
+  does not speak FHIR.
+- Where both sides do have discoverable FHIR servers, the Task MAY instead refer to the referral
+  on the placer's server. This is permitted, not required.
+
 ### Who writes what
 
 This follows COW and is a rule of this guide, not a preference:

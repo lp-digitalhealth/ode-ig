@@ -3,6 +3,7 @@
 | COW rule | How this guide meets it |
 |---|---|
 | A request is modified only by the party that created it | The fulfiller never updates the referral request; see [Referral exchange](referral.html) |
+| The source-of-truth request is hosted on the originator's server, where FHIR servers are prevalent and discoverable | That condition is not met in dental-medical referral, so the referral is pushed as a read-only copy with the Task, tracked by identifier; see [Referral exchange](referral.html#how-the-referral-reaches-the-receiver) |
 | The placer creates and updates the coordination Task and sets the request's status on cancel | Stated for the placer actor |
 | Once the fulfiller has begun, cancellation uses a cancellation request Task | [ODEReferralCancellationTask](StructureDefinition-ode-referral-cancellation-task.html) |
 | Results are conveyed through Task.output | Stated for the fulfiller actor |

@@ -41,7 +41,7 @@ Usage: #definition
 * format[0] = #json
 * imports = "http://hl7.org/fhir/us/core/CapabilityStatement/us-core-server"
 * rest.mode = #server
-* rest.documentation = "A fulfiller accepts a referral transaction Bundle and answers with a transaction-response Bundle, or an OperationOutcome on failure. It SHALL NOT reject a Bundle because it carries resources this guide does not profile. It updates the coordination Task and never the placer's ServiceRequest."
+* rest.documentation = "A fulfiller accepts a referral transaction Bundle and answers with a transaction-response Bundle, or an OperationOutcome on failure. It SHALL NOT reject a Bundle because it carries resources this guide does not profile. It updates the coordination Task and never the placer's ServiceRequest. The fulfiller treats the referral request it received as a read-only copy; it may be an intermediary acting for a practice whose own software does not speak FHIR."
 * rest.interaction.code = #transaction
 * rest.resource[0].type = #ServiceRequest
 * rest.resource[=].supportedProfile[0] = Canonical(ODEMedicalToDentalReferral)
