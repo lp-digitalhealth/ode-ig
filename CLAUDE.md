@@ -46,7 +46,8 @@ Decisions taken while building, which override older text elsewhere:
 - **The oral prior-authorization profile stays in `ohia-fhir-test-server`**; the guide only mentions it.
 - **`_genonce`/`_updatePublisher` scripts were removed**: the Publisher reports committed copies as
   an error. Build commands are below and in `README.md`.
-- Not yet checked: the inextricable-linkage category list against the text of 42 CFR 411.15(i)(3).
+- The inextricable-linkage category list was checked against 42 CFR 411.15(i)(3)(i), clauses (A) to (F),
+  as current on eCFR at 2026-12-18.
 
 **HL7 QA, and what HL7's own template would still require (tried 2026-12-21).** The guide builds
 with the generic template (`fhir.base.template`): 0 errors. A trial build with HL7's publishing
@@ -166,7 +167,7 @@ established code system exists, use `code.text`; never fabricate a coding.
 ## Terminology maintenance
 
 `ODEInextricableLinkageCategory` tracks the CMS inextricable-linkage list at 42 CFR 411.15(i)(3).
-It currently runs through dialysis/ESRD (added CY2025). **Update it when the annual PFS rule
+It carries clauses (A) to (F), through dialysis/ESRD (added CY2025). **Update it when the annual PFS rule
 expands the list.**
 
 ## Boundaries & related work
@@ -181,6 +182,6 @@ expands the list.**
 ## Next tasks
 
 - Get the `ohia-test-data` fixture fixes merged (its issue 66; see `README.md`).
-- Check the linkage category list against the rule text; settle the outcome-code wording with ADA.
+- Settle the outcome-code wording with ADA.
 - Low priority (optional section): the professional and institutional claim scaffolds and the
   `$submit` response.

@@ -32,8 +32,8 @@ These are not modeled and are left as gaps on purpose:
 - FDI (ISO 3950) tooth numbering. Tooth is carried in the ADA Universal Tooth Designation System;
 - in the optional claims section: inpatient and outpatient institutional claims are one scaffold
   profile, and the response side of `Claim/$submit` (ClaimResponse) is not profiled;
-- the list of inextricable-linkage categories is OHIA's reading of 42 CFR 411.15(i)(3) and has not
-  been checked line by line against the current rule text.
+- the inextricable-linkage categories follow clauses (A) to (F) of 42 CFR 411.15(i)(3)(i), as
+  current at 2026-12-18. The rule's list is not exhaustive, so other codes may be sent.
 
 ### Terminology addresses
 
