@@ -58,7 +58,7 @@ This follows COW and is a rule of this guide, not a preference:
 `Task.status` uses the FHIR Task states as COW describes them. `Task.businessStatus` is bound
 (extensible) to [ODE Referral Sub-Status](ValueSet-ode-referral-sub-status.html), which includes
 the COW business-status codes and adds the referral steps OHIA partners track (received,
-appointment confirmed, no-show, prior authorization approved, interim and final outcome).
+scheduled, appointment booked, no-show, prior authorization approved, interim results, final outcome).
 
 ### Cancelling
 

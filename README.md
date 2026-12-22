@@ -4,18 +4,18 @@ Oral Health Data Exchange (ODE) FHIR R4 Implementation Guide, published by the O
 
 ## Status
 
-**Draft 0.1.0, authored and building (2026-12-21).** FSH is the only source. SUSHI compiles it with 0 errors and 0 warnings; the HL7 IG Publisher builds the site and the `ohia.ode` package with 0 errors and 0 broken links. Nothing is published yet: the `https://oralhealthalliance.net/fhir` addresses do not resolve on the web.
+**Draft 0.1.0, authored and building (2026-12-22).** FSH is the only source. SUSHI compiles it with 0 errors and 0 warnings. The HL7 IG Publisher builds the site and the `hl7.fhir.us.ode` package with HL7's template; its first run reported 9 errors (8 missing OIDs, 1 duplicate title), listed in [`CLAUDE.md`](CLAUDE.md). Nothing is published yet: the `http://hl7.org/fhir/us/ode` addresses do not resolve.
 
 **Scope: referrals only.** The project scope approved by HL7 covers referrals. The claim profiles that were here moved to [`ode-claims-translator`](https://github.com/lp-digitalhealth/ode-claims-translator) on 2026-12-22.
 
 | Section | Artifacts |
 |---|---|
 | Referral | `ODEReferralServiceRequest` (abstract) and three directional profiles, `ODEReferralTask` and `ODEReferralCancellationTask` (both on HL7 Clinical Order Workflows), `ODEOralEvaluationReport`, `ODEMedicationList`, placer and fulfiller capability statements |
-| Eligibility | `ODEBillingRail` and `ODEInextricableLinkage` extensions; four code systems and four value sets under `http://ohia-codes.org` |
+| Eligibility | `ODEBillingRail` and `ODEInextricableLinkage` extensions; four code systems and four value sets under `http://hl7.org/fhir/us/ode` |
 
 | Path | What it is |
 |---|---|
-| `sushi-config.yaml` | Identity (`ohia.ode`), dependencies (US Core 6.1.0, COW 1.0.0-ballot), pages, menu, and the `special-url` list for the terminology addresses |
+| `sushi-config.yaml` | Identity (`hl7.fhir.us.ode`), dependencies (US Core 6.1.0, COW 1.0.0-ballot), pages and menu |
 | `input/fsh/` | `aliases.fsh`, `terminology/`, `extensions/`, `profiles/` (`referral.fsh`, `workflow.fsh`), `capabilities/`, `examples/` |
 | `input/pagecontent/` | Narrative pages: home, referral exchange, conformance notes and known gaps, downloads |
 | [`CLAUDE.md`](CLAUDE.md) | The design and the authoring rules |
@@ -40,14 +40,14 @@ curl -L -o ../publisher.jar https://github.com/HL7/fhir-ig-publisher/releases/la
 ```
 
 ```bash
-java -Xmx4g -jar ../publisher.jar -ig . -trust-template fhir.base.template
+java -Xmx4g -jar ../publisher.jar -ig . -trust-template hl7.fhir.template
 ```
 
-Open `output/qa.html` for the result. The package is `output/package.tgz`.
+Open `output/qa.html` for the result. The pages are under `output/en/`. The package is `output/package.tgz`.
 
 ## Known state of the test data against this guide
 
-The 45 referral, Task, report and list fixtures in `ohia-test-data` that claim an ODE profile were validated against the built package on 2026-12-22 (data commit `e7b7764`, terminology server off): all pass with 0 errors.
+Before the move to the HL7 addresses, the 45 referral, Task, report and list fixtures in `ohia-test-data` that claim an ODE profile were validated against the built package on 2026-12-22 (data commit `e7b7764`, terminology server off): all pass with 0 errors.
 
 ## Related repositories
 

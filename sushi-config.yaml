@@ -4,8 +4,8 @@
 # (see README.md for the command) turns that into the published site + NPM package. There is no
 # hand-maintained OpenAPI/Swagger view to keep in sync.
 
-id: ohia.ode
-canonical: https://oralhealthalliance.net/fhir
+id: hl7.fhir.us.ode
+canonical: http://hl7.org/fhir/us/ode
 name: ODE
 title: "Oral Health Data Exchange (ODE) Implementation Guide"
 description: >-
@@ -24,8 +24,14 @@ license: CC0-1.0
 jurisdiction: urn:iso:std:iso:3166#US
 
 publisher:
-  name: Oral Health Interoperability Alliance (OHIA)
-  url: https://oralhealthalliance.net
+  name: HL7 International / Payer/Provider Information Exchange Work Group
+  url: http://www.hl7.org/Special/committees/claims
+
+extension:
+  - url: http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status
+    valueCode: draft
+  - url: http://hl7.org/fhir/StructureDefinition/structuredefinition-wg
+    valueCode: claims
 
 dependencies:
   # REQUIRED — profiles inherit US Core 6.1.0 (us-core-servicerequest, us-core-observation-*, etc.).
@@ -45,24 +51,8 @@ dependencies:
   # sibling slice on the referral (the linkage extension is modeled after it):
   # hl7.fhir.us.davinci-crd: 2.0.0
 
-# NOTE ON TERMINOLOGY CANONICALS (intentional — do not "fix"):
-#   Profiles / extensions / capabilities publish under `canonical`
-#   (https://oralhealthalliance.net/fhir).
-#   CodeSystems / ValueSets publish under the OHIA codes namespace (http://ohia-codes.org)
-#   via an explicit ^url in terminology/terminology.fsh. The IG Publisher treats the
-#   difference as an error unless each address is listed under `special-url` below.
-
 parameters:
   show-inherited-invariants: false
-  special-url:
-    - http://ohia-codes.org/CodeSystem/ode-referral-sub-status
-    - http://ohia-codes.org/ValueSet/ode-referral-sub-status
-    - http://ohia-codes.org/CodeSystem/ode-billing-rail
-    - http://ohia-codes.org/ValueSet/ode-billing-rail
-    - http://ohia-codes.org/CodeSystem/ode-inextricable-linkage-category
-    - http://ohia-codes.org/ValueSet/ode-inextricable-linkage-category
-    - http://ohia-codes.org/CodeSystem/ode-oral-evaluation-outcome
-    - http://ohia-codes.org/ValueSet/ode-oral-evaluation-outcome
 
 pages:
   index.md:
