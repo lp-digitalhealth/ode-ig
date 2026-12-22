@@ -27,7 +27,7 @@ Description: "ODE referral sub-status codes, plus the business-status codes of H
 
 CodeSystem: ODEBillingRailCS
 Id: ode-billing-rail
-Title: "ODE Billing Rail"
+Title: "ODE Billing Rail Codes"
 Description: "The benefit and claim path a service is expected to be (referral) or is (claim) billed on."
 * ^caseSensitive = true
 * ^experimental = false

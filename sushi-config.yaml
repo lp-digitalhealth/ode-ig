@@ -53,6 +53,9 @@ dependencies:
 
 parameters:
   show-inherited-invariants: false
+  # TODO (issue 19) before HL7 publishes the guide: replace this temporary, self-generated root with the one
+  # HL7 assigns (FHIR/ig-registry, oid-assignments.json), delete oids.ini and rebuild.
+  auto-oid-root: 2.25.97619857877738526083325777061769344952
 
 pages:
   index.md:
