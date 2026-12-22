@@ -12,8 +12,6 @@ description: >-
   USCDI + Dental: an oral-health data model that inherits from US Core, with three
   directional referral profiles (medical->dental, dental->dental, dental->medical)
   over an HL7 Clinical Order Workflows (COW) Task backbone. Referrals are the guide's scope.
-  An optional claims-submission section (split Claim profiles + $submit) is included as a
-  convenience; the X12 837 transaction remains the master record of a claim.
 status: draft
 version: 0.1.0
 fhirVersion: 4.0.1
@@ -65,17 +63,12 @@ parameters:
     - http://ohia-codes.org/ValueSet/ode-inextricable-linkage-category
     - http://ohia-codes.org/CodeSystem/ode-oral-evaluation-outcome
     - http://ohia-codes.org/ValueSet/ode-oral-evaluation-outcome
-    - http://ohia-codes.org/ValueSet/ode-claim-care-team-role
-    - http://ohia-codes.org/ValueSet/ode-claim-supporting-info-category
-    - http://ohia-codes.org/ValueSet/ode-claim-diagnosis-type
 
 pages:
   index.md:
     title: Home
   referral.md:
     title: Referral exchange
-  claims.md:
-    title: Claims submission (optional)
   conformance.md:
     title: Conformance notes and known gaps
   downloads.md:
@@ -84,7 +77,6 @@ pages:
 menu:
   Home: index.html
   Referral: referral.html
-  Claims (optional): claims.html
   Conformance: conformance.html
   Artifacts: artifacts.html
   Downloads: downloads.html
