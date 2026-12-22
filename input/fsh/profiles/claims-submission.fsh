@@ -128,18 +128,3 @@ Description: "The Bundle submitted to Claim/$submit: the claim first, then every
 * entry contains claim 1..1 MS
 * entry[claim].resource only ODEOralClaim or ODEProfessionalClaim or ODEInstitutionalClaim
 * entry[claim] ^short = "The claim, as the first entry"
-
-Profile: ODEMedicationList
-Parent: List
-Id: ode-medication-list
-Title: "ODE Medication List"
-Description: "A patient's medication list sent with a referral. Base FHIR List (US Core has no List profile)."
-* status MS
-* mode MS
-* code 1..1 MS
-* code = $loinc#10160-0
-* subject 1..1 MS
-* subject only Reference($ucPatient)
-* date MS
-* entry MS
-* entry.item only Reference($ucMedicationRequest or MedicationStatement)
