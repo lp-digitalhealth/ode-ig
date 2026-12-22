@@ -5,12 +5,24 @@ Oral Health Interoperability Alliance (OHIA). **FSH is the only source of truth*
 HL7 IG Publisher generate everything else (the site, the StructureDefinitions/ValueSets, the NPM
 package). There is no hand-maintained OpenAPI/Swagger/crosswalk to keep in sync.
 
-## Current state (2026-12-21): read this first
+## Current state (2026-12-22): read this first
 
-**The guide is authored here and builds.** `sushi .`: 0 errors, 0 warnings. IG Publisher 3.0.11:
-0 errors, 0 broken links (warnings remain: template `onload` handlers, OID suggestions, the
-unresolvable `urn:ohia:referral-id`, US Core 6.1.0 not being the latest). Nothing is published; the
-canonical addresses do not resolve on the web.
+**The guide is authored here and carries HL7's identity** (owner, 2026-12-22): package
+`hl7.fhir.us.ode`, address `http://hl7.org/fhir/us/ode`, template `hl7.fhir.template`, publisher the
+HL7 Payer/Provider Information Exchange work group (code `claims`). `sushi .`: 0 errors, 0 warnings.
+Nothing is published; the addresses do not resolve.
+
+**IG Publisher 3.0.11 with HL7's template (first run, 2026-12-22): 9 errors.** Zero is the target of
+sprint 3; do not add to them.
+
+| Errors | What the Publisher reports | What it needs |
+|---:|---|---|
+| 8 | The four code systems and four value sets "must have an OID assigned" | An OID root from HL7. Never invent one |
+| 1 | Two resources with the title "ODE Billing Rail" (the code system and the extension) | Rename one title |
+
+The first run also reported 1 broken link (the package link on the Downloads page); it is fixed. The
+generic template is no longer usable as a check: with an `hl7.org` address the Publisher applies
+HL7's rules and rejects that template's own pages (203 errors, 194 of them from the template).
 
 | Area | Files |
 |---|---|
@@ -48,15 +60,6 @@ Decisions taken while building, which override older text elsewhere:
 - The inextricable-linkage category list was checked against 42 CFR 411.15(i)(3)(i), clauses (A) to (F),
   as current on eCFR at 2026-12-18.
 
-**HL7 QA, and what HL7's own template would still require (tried 2026-12-21).** The guide builds
-with the generic template (`fhir.base.template`): 0 errors. A trial build with HL7's publishing
-template (`hl7.fhir.template`) stops before QA, in this order: the package id must start with
-`hl7.`; the publisher contact must be an HL7 work group address
-(`http://www.hl7.org/Special/committees/...`). Publishing through HL7 would also move the canonical
-to an `hl7.org/fhir` address. These are the owner's and HL7's facts to supply (package id, sponsoring
-work group, canonical); do not guess them. Until then "passes HL7 QA" means: IG Publisher
-`qa.html` with 0 errors under the generic template.
-
 `docs/ODE-COW-CLAIMS-IMPLEMENTATION-PLAN.md` was written for another repository; see its note.
 
 **Scope: referrals only.** The project scope statement approved by HL7 covers referrals only
@@ -72,15 +75,13 @@ The IG has one interface:
 
 ```bash
 sushi .          # compile FSH -> fsh-generated/  (must be clean)
-java -Xmx4g -jar ../publisher.jar -ig . -trust-template fhir.base.template   # -> output/ (open output/qa.html)
+java -Xmx4g -jar ../publisher.jar -ig . -trust-template hl7.fhir.template   # -> output/ (open output/qa.html)
 ```
 
-Keep `publisher.jar` outside this folder. Every `http://ohia-codes.org` CodeSystem and ValueSet
-address must also be listed under `special-url` in `sushi-config.yaml`, or the Publisher reports
-the address mismatch as an error.
+Keep `publisher.jar` outside this folder.
 
 - Toolchain: Node.js 20+ (SUSHI), Java 17 (IG Publisher), Ruby + Jekyll (site render).
-- SUSHI should be clean (the explicit `^url` on terminology produces no SUSHI warning in practice). `output/qa.html` is the IG Publisher feedback loop — drive toward zero
+- SUSHI must be clean. `output/qa.html` is the IG Publisher feedback loop — drive toward zero
   errors.
 
 ## Dependencies (`sushi-config.yaml`)
@@ -99,9 +100,12 @@ the address mismatch as an error.
   ServiceRequests stay parented on **US Core**, with COW conformance carried by the Task (this is
   decision D1's default; do not reparent the ServiceRequests onto COW without an explicit decision).
 - **Aliases are global** — add to `input/fsh/aliases.fsh`, never inline.
-- **Terminology namespace:** CodeSystems/ValueSets set an explicit `^url` under
-  `http://ohia-codes.org`, while the IG canonical is `https://oralhealthalliance.net/fhir`. The
-  mismatch is **intentional, do not "fix" it**; list each address under `special-url`.
+- **Terminology namespace** (owner, 2026-12-22; replaces the earlier `ohia-codes.org` rule):
+  CodeSystems and ValueSets publish under the guide's address, `http://hl7.org/fhir/us/ode`. Set no
+  `^url` on them, and add nothing under `http://ohia-codes.org`.
+- **Referral status codes** (owner, 2026-12-22): HL7's nine (`received`, `scheduled`, `accepted`,
+  `declined`, `interim-results`, `appointment-booked`, `appointment-noshow`, `outcome-final`,
+  `cancelled`) plus `referral-sent` and `pa-approved`. There is no `in-progress`: `Task.status` says it.
 - **IP boundaries:** CDT is ADA-licensed — reference the system URI (`http://www.ada.org/cdt`),
   **never enumerate codes**. Same rule for X12 837 mappings and X12 code systems — reference, never
   reproduce.
@@ -134,7 +138,8 @@ the address mismatch as an error.
 - **Extensions must be ignorable** (owner, 2026-12-21): on referrals they stay optional, non-MS and
   never modifier extensions; a receiver may ignore them and must not reject for them. Define no
   modifier extensions.
-- **Must pass HL7's own QA** (IG Publisher `qa.html`): 0 errors is the bar for every change.
+- **Must pass HL7's own QA** (IG Publisher `qa.html`): 0 errors is the target (sprint 3); until
+  then no change may add an error to the list under "Current state".
 
 ## Don't invent
 
@@ -159,5 +164,4 @@ expands the list.**
 
 ## Next tasks
 
-- Get the `ohia-test-data` fixture fixes merged (its issue 66; see `README.md`).
 - Settle the outcome-code wording with ADA.

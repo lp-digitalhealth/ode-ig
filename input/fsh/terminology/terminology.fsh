@@ -1,21 +1,19 @@
-// Terminology publishes under http://ohia-codes.org (intentional; SUSHI warns about the mismatch).
 
 CodeSystem: ODEReferralSubStatus
 Id: ode-referral-sub-status
 Title: "ODE Referral Sub-Status"
 Description: "Business status of a referral's coordination Task: the finer-grained step within Task.status. Aligned to the IHE 360X transactions the bridge carries."
-* ^url = "http://ohia-codes.org/CodeSystem/ode-referral-sub-status"
 * ^caseSensitive = true
 * ^experimental = false
 * #referral-sent "Referral Sent" "The placer has sent the referral; the fulfiller has not yet acknowledged it."
 * #received "Received" "The fulfiller's system has received the referral."
 * #accepted "Accepted" "The fulfiller has accepted the referral."
 * #declined "Declined" "The fulfiller has declined the referral."
-* #appointment-confirmed "Appointment Confirmed" "The patient is scheduled with the fulfiller."
-* #no-show "No-show" "The patient did not attend the scheduled appointment."
-* #in-progress "In Progress" "Care under the referral has started."
+* #scheduled "Scheduled" "The fulfiller has scheduled an appointment for the referred patient."
+* #appointment-booked "Appointment Booked" "A booked appointment has been notified to the placer."
+* #appointment-noshow "Appointment No-Show" "The patient did not attend a booked appointment."
 * #pa-approved "Prior Authorization Approved" "A prior authorization needed for the referred service was approved."
-* #outcome-interim "Outcome Interim" "An interim result or note has been returned."
+* #interim-results "Interim Results" "Interim results or notes have been returned on the open referral."
 * #outcome-final "Outcome Final" "The final outcome has been returned and the referral loop is closed."
 * #cancelled "Cancelled" "The placer cancelled the referral."
 
@@ -23,7 +21,6 @@ ValueSet: ODEReferralSubStatusVS
 Id: ode-referral-sub-status
 Title: "ODE Referral Sub-Status Value Set"
 Description: "ODE referral sub-status codes, plus the business-status codes of HL7 Clinical Order Workflows, which remain valid on an ODE referral Task."
-* ^url = "http://ohia-codes.org/ValueSet/ode-referral-sub-status"
 * ^experimental = false
 * include codes from system ODEReferralSubStatus
 * include codes from valueset $cowBusinessStatusVS
@@ -32,7 +29,6 @@ CodeSystem: ODEBillingRailCS
 Id: ode-billing-rail
 Title: "ODE Billing Rail"
 Description: "The benefit and claim path a service is expected to be (referral) or is (claim) billed on."
-* ^url = "http://ohia-codes.org/CodeSystem/ode-billing-rail"
 * ^caseSensitive = true
 * ^experimental = false
 * #dental-benefit "Dental benefit" "Billed to a dental benefit plan."
@@ -44,7 +40,6 @@ ValueSet: ODEBillingRailVS
 Id: ode-billing-rail
 Title: "ODE Billing Rail Value Set"
 Description: "All ODE billing rails."
-* ^url = "http://ohia-codes.org/ValueSet/ode-billing-rail"
 * ^experimental = false
 * include codes from system ODEBillingRailCS
 
@@ -54,7 +49,6 @@ CodeSystem: ODEInextricableLinkageCategory
 Id: ode-inextricable-linkage-category
 Title: "ODE Inextricable Linkage Category"
 Description: "The covered medical service to which a dental service is inextricably linked, following clauses (A) to (F) of 42 CFR 411.15(i)(3)(i). The rule says the list is not exhaustive, so the binding is extensible. Update when the annual Physician Fee Schedule rule expands the list."
-* ^url = "http://ohia-codes.org/CodeSystem/ode-inextricable-linkage-category"
 * ^caseSensitive = true
 * ^experimental = false
 * #organ-transplant "Organ transplant" "Dental services before or with an organ transplant, including hematopoietic stem cell and bone marrow transplant."
@@ -74,7 +68,6 @@ ValueSet: ODEInextricableLinkageCategoryVS
 Id: ode-inextricable-linkage-category
 Title: "ODE Inextricable Linkage Category Value Set"
 Description: "All ODE inextricable linkage categories."
-* ^url = "http://ohia-codes.org/ValueSet/ode-inextricable-linkage-category"
 * ^experimental = false
 * include codes from system ODEInextricableLinkageCategory
 
@@ -82,7 +75,6 @@ CodeSystem: ODEOralEvaluationOutcome
 Id: ode-oral-evaluation-outcome
 Title: "ODE Oral Evaluation Outcome"
 Description: "The headline result of an oral evaluation requested before a medical procedure. It reports findings; it is not a recommendation to proceed and is not a clearance."
-* ^url = "http://ohia-codes.org/CodeSystem/ode-oral-evaluation-outcome"
 * ^caseSensitive = true
 * ^experimental = false
 * #no-findings "No findings" "The evaluation found nothing that needs dental treatment before the planned medical procedure."
@@ -93,6 +85,5 @@ ValueSet: ODEOralEvaluationOutcomeVS
 Id: ode-oral-evaluation-outcome
 Title: "ODE Oral Evaluation Outcome Value Set"
 Description: "All ODE oral evaluation outcomes."
-* ^url = "http://ohia-codes.org/ValueSet/ode-oral-evaluation-outcome"
 * ^experimental = false
 * include codes from system ODEOralEvaluationOutcome

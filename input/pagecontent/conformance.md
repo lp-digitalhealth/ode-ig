@@ -31,7 +31,7 @@ These are not modeled and are left as gaps on purpose:
 - the inextricable-linkage categories follow clauses (A) to (F) of 42 CFR 411.15(i)(3)(i), as
   current at 2026-12-18. The rule's list is not exhaustive, so other codes may be sent.
 
-### Terminology addresses
+### Addresses
 
-Profiles and extensions are published under `https://oralhealthalliance.net/fhir`. Code systems
-and value sets are published under `http://ohia-codes.org`. The difference is intended.
+Profiles, extensions, code systems and value sets are all published under
+`http://hl7.org/fhir/us/ode`.
