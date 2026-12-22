@@ -17,12 +17,11 @@ canonical addresses do not resolve on the web.
 | Aliases | `input/fsh/aliases.fsh` |
 | Terminology | `input/fsh/terminology/terminology.fsh` |
 | Extensions and the linkage invariant | `input/fsh/extensions/extensions.fsh` |
-| Referral requests | `input/fsh/profiles/referral.fsh` |
+| Referral requests, medication list | `input/fsh/profiles/referral.fsh` |
 | Tasks, oral evaluation report | `input/fsh/profiles/workflow.fsh` |
-| Claims, claim Bundle, medication list | `input/fsh/profiles/claims-submission.fsh` |
-| Capability statements, `$submit` | `input/fsh/capabilities/capabilities.fsh` |
+| Capability statements, | `input/fsh/capabilities/capabilities.fsh` |
 | Examples (one or more per profile) | `input/fsh/examples/examples.fsh` |
-| Pages | `input/pagecontent/` (index, referral, claims, conformance, downloads) |
+| Pages | `input/pagecontent/` (index, referral, conformance, downloads) |
 
 Decisions taken while building, which override older text elsewhere:
 
@@ -46,7 +45,8 @@ Decisions taken while building, which override older text elsewhere:
 - **The oral prior-authorization profile stays in `ohia-fhir-test-server`**; the guide only mentions it.
 - **`_genonce`/`_updatePublisher` scripts were removed**: the Publisher reports committed copies as
   an error. Build commands are below and in `README.md`.
-- Not yet checked: the inextricable-linkage category list against the text of 42 CFR 411.15(i)(3).
+- The inextricable-linkage category list was checked against 42 CFR 411.15(i)(3)(i), clauses (A) to (F),
+  as current on eCFR at 2026-12-18.
 
 **HL7 QA, and what HL7's own template would still require (tried 2026-12-21).** The guide builds
 with the generic template (`fhir.base.template`): 0 errors. A trial build with HL7's publishing
@@ -60,16 +60,13 @@ work group, canonical); do not guess them. Until then "passes HL7 QA" means: IG 
 `docs/ODE-COW-CLAIMS-IMPLEMENTATION-PLAN.md` was written for another repository; see its note.
 
 **Scope: referrals only.** The project scope statement approved by HL7 covers referrals only
-(owner, 2026-12-21). Claims submission is COMPLETELY optional: a convenience, outside that scope.
-The X12 837 transaction is the master record of a claim. Never present the claim profiles as
-required for conformance or as the system of record, and do not let claims work delay or shape
-the referral interface.
+(owner, 2026-12-21). The guide holds no claim content. The claim input profiles moved to the
+`ode-claims-translator` repository on 2026-12-22; never call that work an "IG" or "implementation
+guide", and do not bring claim profiles back here.
 
-The IG has one in-scope interface and one optional section:
-- **Referral** (in scope) — `ServiceRequest` (three directional profiles) over an HL7 **Clinical Order
+The IG has one interface:
+- **Referral** — `ServiceRequest` (three directional profiles) over an HL7 **Clinical Order
   Workflows (COW)** `Task` backbone.
-- **Claims submission** (optional convenience) — split `Claim` profiles + a `$submit` operation, for dental-for-medical
-  billing (837D/837P/837I generated downstream by a separate translator, not here).
 
 ## Build & validate — run after every change
 
@@ -90,7 +87,8 @@ the address mismatch as an error.
 
 - `hl7.fhir.us.core: 6.1.0` — inherit US Core wherever a profile exists.
 - `hl7.fhir.uv.cow: 1.0.0-ballot` — the referral workflow backbone; the Task conforms to COW.
-- **No CARIN Blue Button** — the EOB profile was removed; do not reintroduce it.
+- **No CARIN Blue Button** — the EOB profile was removed; do not reintroduce it. (The scope
+  statement lists it as a dependency; raise that with the owner before changing anything.)
 
 ## Authoring conventions (non-negotiable)
 
@@ -119,24 +117,6 @@ the address mismatch as an error.
 - `ODEDentalToMedicalReferral` — `reasonCode[icd10]` optional (never required of a dentist), `code.coding[cpt|hcpcs]` MS, `snodent`
   optional, screening/finding result MS in `supportingInfo`.
 
-## Claims submission (optional) — split profiles, not a union profile
-
-Optional and out of the approved scope (see "Scope" above). The rules here apply only to systems
-that choose to use it.
-
-Learn the CARIN lesson: enforce completeness **structurally**, per type — do NOT build one union
-profile gated by conditional invariants.
-
-- `ODEClaimBase` (abstract) — universal core + shared slice defs (careTeam.role, supportingInfo.category,
-  diagnosis.type); carries `ODEBillingRail` as the routing determinant.
-- `ODEOralClaim` (→ 837D, **priority**) — required: ICD-10 linkage diagnosis, KX modifier, tooth
-  `bodySite` (ADA Universal Tooth Designation), dual CDT + CPT/HCPCS; carries `ODEInextricableLinkage`.
-- `ODEInstitutionalClaim` (→ 837I) and `ODEProfessionalClaim` (→ 837P) — scaffold on the base.
-  If institutional inpatient vs outpatient requireds diverge, **split into two profiles** rather
-  than adding conditional invariants.
-- `ODEClaimBundle` + `OperationDefinition` `$submit` (modeled on Da Vinci PAS `Claim/$submit`).
-  Every instance SHALL populate `meta.profile`.
-
 ## Extensions
 
 - `ODEBillingRail` — atomic (`value[x]` CodeableConcept from `ODEBillingRailVS`: dental-benefit |
@@ -145,13 +125,12 @@ profile gated by conditional invariants.
 - `ODEInextricableLinkage` — complex, a **sibling to Da Vinci CRD `coverage-information`** (same host
   ServiceRequest, same Coverage). Sub-extensions: `coveredServiceCategory` (from
   `ODEInextricableLinkageCategoryVS`), `linkedCoveredService`, `linkingDiagnosis`, `attestation`.
-  Wired onto `ODEMedicalToDentalReferral` and `ODEOralClaim`.
-- Invariant: `billingRail = dental-for-medical ⇒ ODEInextricableLinkage present`: an **error on
-  claims and on referrals** (`ode-linkage-1`). It binds the sender; a receiver may still ignore both.
+  Wired onto `ODEMedicalToDentalReferral`; the claim input profiles reuse it.
+- Invariant: `billingRail = dental-for-medical ⇒ ODEInextricableLinkage present`: an **error**
+  (`ode-linkage-1`). It binds the sender; a receiver may still ignore both.
 - **On a referral they are eligibility data, not billing** (owner, 2026-12-21): they tell the
   receiver whether the patient is eligible for the requested service (traditional Medicare with no
-  dental insurance: the linked examination is covered). They stay on the referral when claims move
-  out. The sender SHOULD state the rail when known.
+  dental insurance: the linked examination is covered). They stay on the referral. The sender SHOULD state the rail when known.
 - **Extensions must be ignorable** (owner, 2026-12-21): on referrals they stay optional, non-MS and
   never modifier extensions; a receiver may ignore them and must not reject for them. Define no
   modifier extensions.
@@ -166,14 +145,14 @@ established code system exists, use `code.text`; never fabricate a coding.
 ## Terminology maintenance
 
 `ODEInextricableLinkageCategory` tracks the CMS inextricable-linkage list at 42 CFR 411.15(i)(3).
-It currently runs through dialysis/ESRD (added CY2025). **Update it when the annual PFS rule
+It carries clauses (A) to (F), through dialysis/ESRD (added CY2025). **Update it when the annual PFS rule
 expands the list.**
 
 ## Boundaries & related work
 
 - **`ode-360x-adapter`** (separate repo) is the 360X⟷ODE bridge. It targets the *referral*
-  contract (the CapabilityStatement / a generated OpenAPI). **Claims submission is NOT bridged by
-  360X** — FHIR→837 is a separate translator. Coverage, billing-rail, and linkage **never travel in
+  contract (the CapabilityStatement / a generated OpenAPI). **Claims are NOT bridged by 360X** —
+  FHIR→837 is a separate translator. Coverage, billing-rail, and linkage **never travel in
   360X v2** — they are FHIR-only (lossless on FHIR, loss-noted outbound).
 - Phased work plan: `docs/ODE-COW-CLAIMS-IMPLEMENTATION-PLAN.md` (written for the earlier source
   repository; see "Current state" above).
@@ -181,6 +160,4 @@ expands the list.**
 ## Next tasks
 
 - Get the `ohia-test-data` fixture fixes merged (its issue 66; see `README.md`).
-- Check the linkage category list against the rule text; settle the outcome-code wording with ADA.
-- Low priority (optional section): the professional and institutional claim scaffolds and the
-  `$submit` response.
+- Settle the outcome-code wording with ADA.

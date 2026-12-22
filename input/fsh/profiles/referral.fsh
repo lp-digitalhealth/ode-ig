@@ -88,3 +88,18 @@ Description: "A referral from a dental provider to a medical provider. The denti
 * reasonCode[icd10] ^short = "ICD-10-CM diagnosis (SHOULD be present when the referral reaches a medical system; assigned by a coding service, not the dentist)"
 * supportingInfo 1..*
 * supportingInfo ^short = "The screening or finding result that prompted the referral"
+
+Profile: ODEMedicationList
+Parent: List
+Id: ode-medication-list
+Title: "ODE Medication List"
+Description: "A patient's medication list sent with a referral. Base FHIR List (US Core has no List profile)."
+* status MS
+* mode MS
+* code 1..1 MS
+* code = $loinc#10160-0
+* subject 1..1 MS
+* subject only Reference($ucPatient)
+* date MS
+* entry MS
+* entry.item only Reference($ucMedicationRequest or MedicationStatement)

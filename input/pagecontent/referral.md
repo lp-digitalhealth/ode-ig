@@ -100,8 +100,7 @@ dental examination before a kidney transplant, because that examination is inext
 a covered medical service. Without the two extensions the receiving practice sees a patient with
 no dental cover and cannot tell that the examination is covered.
 
-These extensions are eligibility data for the referral. They are not a claim and do not depend on
-the optional [claims section](claims.html).
+These extensions are eligibility data for the referral. They are not a claim.
 
 - A sender SHOULD state the rail when it knows it, and MAY omit it when it does not.
 - A sender that states the rail `dental-for-medical` SHALL also send the linkage. A referral that

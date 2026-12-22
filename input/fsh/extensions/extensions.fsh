@@ -32,6 +32,6 @@ Context: ServiceRequest, Claim
 * extension[attestation].value[x] 1..1
 
 Invariant: ode-linkage-1
-Description: "When the billing rail is dental-for-medical, the inextricable linkage SHALL be present. Applies to the sender of a referral or claim; a receiver may ignore both extensions."
+Description: "When the billing rail is dental-for-medical, the inextricable linkage SHALL be present. Applies to the sender; a receiver may ignore both extensions."
 Severity: #error
 Expression: "extension.where(url = 'https://oralhealthalliance.net/fhir/StructureDefinition/ode-billing-rail').value.coding.where(system = 'http://ohia-codes.org/CodeSystem/ode-billing-rail' and code = 'dental-for-medical').exists() implies extension.where(url = 'https://oralhealthalliance.net/fhir/StructureDefinition/ode-inextricable-linkage').exists()"

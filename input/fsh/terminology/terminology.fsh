@@ -53,18 +53,22 @@ Description: "All ODE billing rails."
 CodeSystem: ODEInextricableLinkageCategory
 Id: ode-inextricable-linkage-category
 Title: "ODE Inextricable Linkage Category"
-Description: "The covered medical service to which a dental service is inextricably linked, following the CMS list at 42 CFR 411.15(i)(3). Update when the annual Physician Fee Schedule rule expands the list."
+Description: "The covered medical service to which a dental service is inextricably linked, following clauses (A) to (F) of 42 CFR 411.15(i)(3)(i). The rule says the list is not exhaustive, so the binding is extensible. Update when the annual Physician Fee Schedule rule expands the list."
 * ^url = "http://ohia-codes.org/CodeSystem/ode-inextricable-linkage-category"
 * ^caseSensitive = true
 * ^experimental = false
 * #organ-transplant "Organ transplant" "Dental services before or with an organ transplant, including hematopoietic stem cell and bone marrow transplant."
 * #cardiac-valve-replacement "Cardiac valve replacement" "Dental services before or with cardiac valve replacement."
 * #valvuloplasty "Valvuloplasty" "Dental services before or with a valvuloplasty procedure."
-* #head-neck-cancer-treatment "Head and neck cancer treatment" "Dental services before, with or after treatment of head and neck cancer."
+* #head-neck-cancer-treatment "Head and neck cancer treatment" "Dental services before or with treatment of head and neck cancer, and for dental or oral complications after it."
 * #chemotherapy "Chemotherapy" "Dental services before or with chemotherapy for cancer."
 * #car-t-cell-therapy "CAR T-cell therapy" "Dental services before or with CAR T-cell therapy."
 * #high-dose-bone-modifying-agents "High-dose bone-modifying agents" "Dental services before or with high-dose bone-modifying agents used in the treatment of cancer."
 * #dialysis-esrd "Dialysis for end-stage renal disease" "Dental services before or with dialysis services for end-stage renal disease."
+* #ridge-reconstruction-tumor-removal "Dental ridge reconstruction with tumor removal" "Reconstruction of a dental ridge performed as a result of, and at the same time as, the surgical removal of a tumor."
+* #jaw-fracture-reduction "Jaw fracture reduction" "Stabilization or immobilization of teeth in connection with the reduction of a jaw fracture."
+* #dental-splint "Dental splint for a covered condition" "Dental splints used in conjunction with covered treatment of a covered medical condition, such as a dislocated jaw joint."
+* #jaw-radiation-preparation "Radiation treatment of neoplastic disease of the jaw" "Extraction of teeth to prepare the jaw for radiation treatment of neoplastic disease."
 
 ValueSet: ODEInextricableLinkageCategoryVS
 Id: ode-inextricable-linkage-category
@@ -92,27 +96,3 @@ Description: "All ODE oral evaluation outcomes."
 * ^url = "http://ohia-codes.org/ValueSet/ode-oral-evaluation-outcome"
 * ^experimental = false
 * include codes from system ODEOralEvaluationOutcome
-
-ValueSet: ODEClaimCareTeamRoleVS
-Id: ode-claim-care-team-role
-Title: "ODE Claim Care Team Role Value Set"
-Description: "Roles of care team members on an ODE claim: the HL7 claim care team roles."
-* ^url = "http://ohia-codes.org/ValueSet/ode-claim-care-team-role"
-* ^experimental = false
-* include codes from system $careTeamRole
-
-ValueSet: ODEClaimSupportingInfoCategoryVS
-Id: ode-claim-supporting-info-category
-Title: "ODE Claim Supporting Information Category Value Set"
-Description: "Categories of supporting information on an ODE claim: the HL7 claim information categories."
-* ^url = "http://ohia-codes.org/ValueSet/ode-claim-supporting-info-category"
-* ^experimental = false
-* include codes from system $claimInfoCategory
-
-ValueSet: ODEClaimDiagnosisTypeVS
-Id: ode-claim-diagnosis-type
-Title: "ODE Claim Diagnosis Type Value Set"
-Description: "Types of diagnosis on an ODE claim: the HL7 example diagnosis types."
-* ^url = "http://ohia-codes.org/ValueSet/ode-claim-diagnosis-type"
-* ^experimental = false
-* include codes from system $diagnosisType
