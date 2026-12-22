@@ -12,16 +12,15 @@ package). There is no hand-maintained OpenAPI/Swagger/crosswalk to keep in sync.
 HL7 Payer/Provider Information Exchange work group (code `claims`). `sushi .`: 0 errors, 0 warnings.
 Nothing is published; the addresses do not resolve.
 
-**IG Publisher 3.0.11 with HL7's template (first run, 2026-12-22): 9 errors.** Zero is the target of
-sprint 3; do not add to them.
+**IG Publisher 3.0.11 with HL7's template: 0 errors, 0 broken links (2026-12-22).** Keep it there.
 
-| Errors | What the Publisher reports | What it needs |
-|---:|---|---|
-| 8 | The four code systems and four value sets "must have an OID assigned" | An OID root from HL7. Never invent one |
-| 1 | Two resources with the title "ODE Billing Rail" (the code system and the extension) | Rename one title |
+**To do before HL7 publishes the guide (issue 19):** the OID root (`auto-oid-root` in `sushi-config.yaml`) is
+temporary. It is self-generated under the public `2.25` range, which needs no registration. When HL7
+assigns a root (`oid-assignments.json` in `FHIR/ig-registry`), put it in, delete `oids.ini` and
+rebuild: every OID changes. Until then the Publisher warns that the root is not registered. Never make
+up a number in HL7's own range (`2.16.840.1.113883`). `oids.ini` is written by the Publisher: commit it.
 
-The first run also reported 1 broken link (the package link on the Downloads page); it is fixed. The
-generic template is no longer usable as a check: with an `hl7.org` address the Publisher applies
+The generic template is no longer usable as a check: with an `hl7.org` address the Publisher applies
 HL7's rules and rejects that template's own pages (203 errors, 194 of them from the template).
 
 | Area | Files |
@@ -138,8 +137,7 @@ Keep `publisher.jar` outside this folder.
 - **Extensions must be ignorable** (owner, 2026-12-21): on referrals they stay optional, non-MS and
   never modifier extensions; a receiver may ignore them and must not reject for them. Define no
   modifier extensions.
-- **Must pass HL7's own QA** (IG Publisher `qa.html`): 0 errors is the target (sprint 3); until
-  then no change may add an error to the list under "Current state".
+- **Must pass HL7's own QA** (IG Publisher `qa.html`): 0 errors.
 
 ## Don't invent
 

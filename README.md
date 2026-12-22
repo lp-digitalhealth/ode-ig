@@ -4,7 +4,7 @@ Oral Health Data Exchange (ODE) FHIR R4 Implementation Guide, published by the O
 
 ## Status
 
-**Draft 0.1.0, authored and building (2026-12-22).** FSH is the only source. SUSHI compiles it with 0 errors and 0 warnings. The HL7 IG Publisher builds the site and the `hl7.fhir.us.ode` package with HL7's template; its first run reported 9 errors (8 missing OIDs, 1 duplicate title), listed in [`CLAUDE.md`](CLAUDE.md). Nothing is published yet: the `http://hl7.org/fhir/us/ode` addresses do not resolve.
+**Draft 0.1.0, authored and building (2026-12-22).** FSH is the only source. SUSHI compiles it with 0 errors and 0 warnings. The HL7 IG Publisher builds the site and the `hl7.fhir.us.ode` package with HL7's template; it reports 0 errors. The OIDs are temporary until HL7 assigns a root (see [`CLAUDE.md`](CLAUDE.md)). Nothing is published yet: the `http://hl7.org/fhir/us/ode` addresses do not resolve.
 
 **Scope: referrals only.** The project scope approved by HL7 covers referrals. The claim profiles that were here moved to [`ode-claims-translator`](https://github.com/lp-digitalhealth/ode-claims-translator) on 2026-12-22.
 
