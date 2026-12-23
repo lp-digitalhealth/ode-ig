@@ -26,6 +26,27 @@ Usage: #definition
 * rest.resource[=].interaction[0].code = #create
 * rest.resource[=].interaction[+].code = #read
 * rest.resource[=].interaction[+].code = #search-type
+* rest.resource[=].searchParam[0].name = "identifier"
+* rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/Task-identifier"
+* rest.resource[=].searchParam[=].type = #token
+* rest.resource[=].searchParam[=].documentation = "Search by referral identifier: identifier=urn:ohia:referral-id|[value]"
+* rest.resource[=].searchParam[=].extension[0].url = $expectation
+* rest.resource[=].searchParam[=].extension[=].valueCode = #SHALL
+* rest.resource[=].searchParam[+].name = "referral-id"
+* rest.resource[=].searchParam[=].definition = Canonical(ode-referral-id)
+* rest.resource[=].searchParam[=].type = #token
+* rest.resource[=].searchParam[=].extension[0].url = $expectation
+* rest.resource[=].searchParam[=].extension[=].valueCode = #MAY
+* rest.resource[+].type = #DocumentReference
+* rest.resource[=].supportedProfile[0] = Canonical(ODEReferralDocumentReference)
+* rest.resource[=].supportedProfile[+] = Canonical(ODEIntraoralPhotoDocumentReference)
+* rest.resource[=].interaction[0].code = #read
+* rest.resource[+].type = #Observation
+* rest.resource[=].supportedProfile[0] = Canonical(ODEObservation)
+* rest.resource[=].interaction[0].code = #read
+* rest.resource[+].type = #Encounter
+* rest.resource[=].supportedProfile[0] = Canonical(ODEEncounter)
+* rest.resource[=].interaction[0].code = #read
 
 Instance: ode-referral-fulfiller
 InstanceOf: CapabilityStatement
@@ -49,12 +70,44 @@ Usage: #definition
 * rest.resource[=].supportedProfile[+] = Canonical(ODEDentalToMedicalReferral)
 * rest.resource[=].interaction[0].code = #read
 * rest.resource[=].interaction[+].code = #search-type
+* rest.resource[=].searchParam[0].name = "identifier"
+* rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/clinical-identifier"
+* rest.resource[=].searchParam[=].type = #token
+* rest.resource[=].searchParam[=].documentation = "Search by referral identifier: identifier=urn:ohia:referral-id|[value]"
+* rest.resource[=].searchParam[=].extension[0].url = $expectation
+* rest.resource[=].searchParam[=].extension[=].valueCode = #SHALL
+* rest.resource[=].searchParam[+].name = "referral-id"
+* rest.resource[=].searchParam[=].definition = Canonical(ode-referral-id)
+* rest.resource[=].searchParam[=].type = #token
+* rest.resource[=].searchParam[=].extension[0].url = $expectation
+* rest.resource[=].searchParam[=].extension[=].valueCode = #MAY
 * rest.resource[+].type = #Task
 * rest.resource[=].supportedProfile[0] = Canonical(ODEReferralTask)
 * rest.resource[=].supportedProfile[+] = Canonical(ODEReferralCancellationTask)
 * rest.resource[=].interaction[0].code = #read
 * rest.resource[=].interaction[+].code = #update
 * rest.resource[=].interaction[+].code = #search-type
+* rest.resource[=].searchParam[0].name = "identifier"
+* rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/Task-identifier"
+* rest.resource[=].searchParam[=].type = #token
+* rest.resource[=].searchParam[=].documentation = "Search by referral identifier: identifier=urn:ohia:referral-id|[value]"
+* rest.resource[=].searchParam[=].extension[0].url = $expectation
+* rest.resource[=].searchParam[=].extension[=].valueCode = #SHALL
+* rest.resource[=].searchParam[+].name = "referral-id"
+* rest.resource[=].searchParam[=].definition = Canonical(ode-referral-id)
+* rest.resource[=].searchParam[=].type = #token
+* rest.resource[=].searchParam[=].extension[0].url = $expectation
+* rest.resource[=].searchParam[=].extension[=].valueCode = #MAY
 * rest.resource[+].type = #DiagnosticReport
 * rest.resource[=].supportedProfile[0] = Canonical(ODEOralEvaluationReport)
+* rest.resource[=].interaction[0].code = #read
+* rest.resource[+].type = #DocumentReference
+* rest.resource[=].supportedProfile[0] = Canonical(ODEReferralDocumentReference)
+* rest.resource[=].supportedProfile[+] = Canonical(ODEIntraoralPhotoDocumentReference)
+* rest.resource[=].interaction[0].code = #read
+* rest.resource[+].type = #Observation
+* rest.resource[=].supportedProfile[0] = Canonical(ODEObservation)
+* rest.resource[=].interaction[0].code = #read
+* rest.resource[+].type = #Encounter
+* rest.resource[=].supportedProfile[0] = Canonical(ODEEncounter)
 * rest.resource[=].interaction[0].code = #read

@@ -53,6 +53,28 @@ This follows COW and is a rule of this guide, not a preference:
   state and `Task.businessStatus` for the referral sub-status.
 - The fulfiller returns results in `Task.output`, pointing at the resource that carries the result.
 
+### Documents, photos, visits and findings
+
+These travel with the referral (`ServiceRequest.supportingInfo`) or come back on it (`Task.output`).
+
+| Content | Profile |
+|---|---|
+| A note, report or other file | [ODEReferralDocumentReference](StructureDefinition-ode-referral-documentreference.html) |
+| A photo of the mouth, taken by the patient or the practice | [ODEIntraoralPhotoDocumentReference](StructureDefinition-ode-intraoral-photo-documentreference.html) |
+| A visit that took place because of the referral | [ODEEncounter](StructureDefinition-ode-encounter.html) |
+| A clinical finding, with the tooth when it concerns one | [ODEObservation](StructureDefinition-ode-observation.html) |
+
+- **Interim results** are returned the same way as final ones: the fulfiller adds them to
+  `Task.output` and sets `Task.businessStatus` to `interim-results`. There is no separate operation.
+- **Which tooth a photo shows** is stated by an ODEObservation that names the tooth in `bodySite`
+  and points at the photo in `derivedFrom`. FHIR R4 DocumentReference has no place for a tooth.
+
+### Finding a referral
+
+A fulfiller SHALL support searching ServiceRequest and Task by referral identifier with the
+standard parameter: `identifier=urn:ohia:referral-id|[value]`. It MAY also support the shorter
+[`referral-id`](SearchParameter-ode-referral-id.html), which returns the same resources.
+
 ### Status
 
 `Task.status` uses the FHIR Task states as COW describes them. `Task.businessStatus` is bound

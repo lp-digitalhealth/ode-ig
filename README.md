@@ -10,13 +10,13 @@ Oral Health Data Exchange (ODE) FHIR R4 Implementation Guide, published by the O
 
 | Section | Artifacts |
 |---|---|
-| Referral | `ODEReferralServiceRequest` (abstract) and three directional profiles, `ODEReferralTask` and `ODEReferralCancellationTask` (both on HL7 Clinical Order Workflows), `ODEOralEvaluationReport`, `ODEMedicationList`, placer and fulfiller capability statements |
+| Referral | `ODEReferralServiceRequest` (abstract) and three directional profiles, `ODEReferralTask` and `ODEReferralCancellationTask` (both on HL7 Clinical Order Workflows), `ODEOralEvaluationReport`, `ODEMedicationList`, `ODEReferralDocumentReference`, `ODEIntraoralPhotoDocumentReference`, `ODEEncounter`, `ODEObservation`, the optional `referral-id` search parameter, placer and fulfiller capability statements |
 | Eligibility | `ODEBillingRail` and `ODEInextricableLinkage` extensions; four code systems and four value sets under `http://hl7.org/fhir/us/ode` |
 
 | Path | What it is |
 |---|---|
 | `sushi-config.yaml` | Identity (`hl7.fhir.us.ode`), dependencies (US Core 6.1.0, COW 1.0.0-ballot), pages and menu |
-| `input/fsh/` | `aliases.fsh`, `terminology/`, `extensions/`, `profiles/` (`referral.fsh`, `workflow.fsh`), `capabilities/`, `examples/` |
+| `input/fsh/` | `aliases.fsh`, `terminology/`, `extensions/`, `profiles/` (`referral.fsh`, `workflow.fsh`, `clinical.fsh`), `capabilities/`, `examples/` |
 | `input/pagecontent/` | Narrative pages: home, referral exchange, conformance notes and known gaps, downloads |
 | [`CLAUDE.md`](CLAUDE.md) | The design and the authoring rules |
 | [`docs/ODE-COW-CLAIMS-IMPLEMENTATION-PLAN.md`](docs/ODE-COW-CLAIMS-IMPLEMENTATION-PLAN.md) | An older work plan written for the guide's earlier source repository; read the note at its top |
