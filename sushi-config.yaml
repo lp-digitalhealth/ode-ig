@@ -70,6 +70,18 @@ pages:
     title: Status notifications
   attachments.md:
     title: Attachments
+  use-cases.md:
+    title: Use cases
+  uc01.md:
+    title: "UC01: Oral evaluation before radiation"
+  uc02.md:
+    title: "UC02: Tooth extraction"
+  uc03.md:
+    title: "UC03: Pediatric referral"
+  uc04.md:
+    title: "UC04: Teledentistry"
+  uc05.md:
+    title: "UC05: Sleep apnea"
   conformance.md:
     title: Conformance notes and known gaps
   downloads.md:
@@ -80,6 +92,13 @@ menu:
   Referral: referral.html
   Notifications: notifications.html
   Attachments: attachments.html
+  Use Cases:
+    Overview: use-cases.html
+    "UC01: Oral evaluation before radiation": uc01.html
+    "UC02: Tooth extraction": uc02.html
+    "UC03: Pediatric referral": uc03.html
+    "UC04: Teledentistry": uc04.html
+    "UC05: Sleep apnea": uc05.html
   Conformance: conformance.html
   Artifacts: artifacts.html
   Downloads: downloads.html
