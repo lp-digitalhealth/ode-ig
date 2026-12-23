@@ -75,6 +75,8 @@ Usage: #example
 * subject = Reference(example-patient)
 * authoredOn = "2027-02-03T09:30:00-05:00"
 * requester.display = "Example general dentist"
+* insurance[0] = Reference(example-coverage)
+* insurance[+] = Reference(example-prior-authorization)
 * bodySite.coding[tooth] = $tooth#30
 
 Instance: example-d2m-referral
@@ -248,3 +250,39 @@ Usage: #example
 * entry[=].request.method = #PUT
 * entry[=].request.url = "Task/example-task-appointment-booked"
 * entry[=].response.status = "200"
+
+Instance: example-payer
+InstanceOf: $ucOrganization
+Title: "Example: dental plan"
+Description: "A synthetic payer for the insurance examples."
+Usage: #example
+* active = true
+* name = "Example Dental Plan"
+
+Instance: example-coverage
+InstanceOf: $ucCoverage
+Title: "Example: dental insurance"
+Description: "The patient's dental insurance, sent with the referral."
+Usage: #example
+* status = #active
+* subscriberId = "EX-MEMBER-0001"
+* beneficiary = Reference(example-patient)
+* relationship = http://terminology.hl7.org/CodeSystem/subscriber-relationship#self
+* payor = Reference(example-payer)
+
+Instance: example-prior-authorization
+InstanceOf: ClaimResponse
+Title: "Example: approved prior authorization"
+Description: "A prior authorization the payer had already approved when the referral was sent. Information only: the guide defines no request for it."
+Usage: #example
+* status = #active
+* type = http://terminology.hl7.org/CodeSystem/claim-type#oral
+* use = #preauthorization
+* patient = Reference(example-patient)
+* created = "2027-02-01"
+* insurer = Reference(example-payer)
+* outcome = #complete
+* disposition = "Approved"
+* preAuthRef = "EX-PA-0001"
+* preAuthPeriod.start = "2027-02-01"
+* preAuthPeriod.end = "2027-08-01"
