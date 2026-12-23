@@ -28,3 +28,5 @@ Alias: $filterCriteria = http://hl7.org/fhir/uv/subscriptions-backport/Structure
 Alias: $payloadContent = http://hl7.org/fhir/uv/subscriptions-backport/StructureDefinition/backport-payload-content
 Alias: $cowNotification = http://hl7.org/fhir/uv/cow/StructureDefinition/cow-subscription-notification
 Alias: $cowSubscriptionStatus = http://hl7.org/fhir/uv/cow/StructureDefinition/cow-subscription-status
+Alias: $ucCoverage = http://hl7.org/fhir/us/core/StructureDefinition/us-core-coverage
+Alias: $ucOrganization = http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization

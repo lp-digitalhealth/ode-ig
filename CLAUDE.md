@@ -55,6 +55,9 @@ Decisions taken while building, which override older text elsewhere:
   return in `Task.output`), the tooth extension, and the general diagnostic report profile.
 - **The word "clearance" is not used.** The dental side returns `ODEOralEvaluationReport`, whose
   conclusion code reports findings (no findings, treatment complete, treatment pending).
+- **Insurance and prior-authorization information are optional** (owner, 2026-12-23). They go in
+  `ServiceRequest.insurance` (Coverage, ClaimResponse), which is not Must Support. A receiver must not
+  reject a referral because they are present or missing. Information only, never submission.
 - **No dental-claim (EOB) profile.** An ExplanationOfBenefit may travel as unprofiled optional
   payload; receivers must not reject it.
 - **The oral prior-authorization profile stays in `ohia-fhir-test-server`**; the guide only mentions it.

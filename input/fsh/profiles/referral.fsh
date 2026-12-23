@@ -24,7 +24,8 @@ Description: "What every ODE referral request carries, whatever its direction. I
 * performer MS
 * reasonCode MS
 * reasonReference MS
-* insurance MS
+* insurance ^short = "Optional. The patient's insurance (Coverage) and any prior authorization or predetermination already decided (ClaimResponse)"
+* insurance ^comment = "A sender SHOULD send what it knows. A Coverage SHOULD conform to US Core Coverage. A receiver SHALL NOT reject a referral because this element is present, absent or incomplete."
 * supportingInfo MS
 
 Profile: ODEMedicalToDentalReferral

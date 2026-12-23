@@ -128,6 +128,27 @@ These extensions are eligibility data for the referral. They are not a claim.
 - A sender that states the rail `dental-for-medical` SHALL also send the linkage. A referral that
   states that rail without it is in error (`ode-linkage-1`).
 
+### Insurance and prior authorization
+
+A referral can carry what the sender knows about the patient's insurance. Both kinds of information
+go in `ServiceRequest.insurance`, the element FHIR provides for them.
+
+| Information | Resource |
+|---|---|
+| The patient's insurance; more than one plan can be listed | Coverage. It SHOULD conform to [US Core Coverage](http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-coverage.html) |
+| A prior authorization or predetermination the payer has already decided | ClaimResponse, with `use` of `preauthorization` or `predetermination`, and the payer's reference number and dates when known |
+
+- **Both are optional.** A sender SHOULD send what it knows, and MAY send nothing.
+- A receiver SHALL NOT reject a referral because this information is present, absent or incomplete.
+- When a prior authorization is approved after the referral was sent, the fulfiller MAY report it on
+  the Task: `Task.businessStatus` of `pa-approved`, with the ClaimResponse in `Task.output`.
+- This is information only. Requesting a prior authorization or a predetermination is outside this
+  guide; see [Prior authorization](#prior-authorization).
+
+Examples: [referral with insurance and a prior authorization](ServiceRequest-example-d2d-referral.html),
+[insurance](Coverage-example-coverage.html),
+[approved prior authorization](ClaimResponse-example-prior-authorization.html).
+
 ### Extensions can be ignored
 
 On a referral both extensions are optional, neither is Must Support, and neither is a modifier
@@ -148,6 +169,6 @@ profiled here because partners already exchange it.
 
 ### Prior authorization
 
-Prior authorization for oral services is outside this guide. The OHIA test server publishes its
+Requesting prior authorization for oral services is outside this guide. The OHIA test server publishes its
 own request profile for that purpose (`ohia-pas-oral-pa-claim`), built on Da Vinci PAS; it is
 maintained with the test server, not here.
