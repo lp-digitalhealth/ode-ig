@@ -43,9 +43,8 @@ dependencies:
   # REMOVED — hl7.fhir.us.carin-bb. The EOB profile (ODEDentalClaim) was deleted; nothing
   # else uses C4BB. Do not reintroduce.
   #
-  # OPTIONAL — needed only if instances/search-and-subscription.fsh keeps the SubscriptionTopic
-  # on R4. Add the Topic-based Subscriptions Backport, or comment the SubscriptionTopic out:
-  # hl7.fhir.uv.subscriptions-backport.r4: 1.1.0
+  # NOT LISTED ON PURPOSE — hl7.fhir.uv.subscriptions-backport.r4. The status notifications use it, and COW
+  # brings it in. Listed here directly, the IG Publisher reports an error: that package says FHIR 4.0.0, this guide 4.0.1.
   #
   # OPTIONAL — only if you reference Da Vinci CRD's coverage-information extension as an allowed
   # sibling slice on the referral (the linkage extension is modeled after it):
@@ -62,6 +61,8 @@ pages:
     title: Home
   referral.md:
     title: Referral exchange
+  notifications.md:
+    title: Status notifications
   conformance.md:
     title: Conformance notes and known gaps
   downloads.md:
@@ -70,6 +71,7 @@ pages:
 menu:
   Home: index.html
   Referral: referral.html
+  Notifications: notifications.html
   Conformance: conformance.html
   Artifacts: artifacts.html
   Downloads: downloads.html

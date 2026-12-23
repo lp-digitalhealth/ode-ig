@@ -31,9 +31,9 @@ HL7's rules and rejects that template's own pages (203 errors, 194 of them from 
 | Referral requests, medication list | `input/fsh/profiles/referral.fsh` |
 | Tasks, oral evaluation report | `input/fsh/profiles/workflow.fsh` |
 | Documents, photos, visits, findings | `input/fsh/profiles/clinical.fsh` |
-| Capability statements, search parameter | `input/fsh/capabilities/` |
+| Capability statements, search parameter, subscription topic | `input/fsh/capabilities/` |
 | Examples (one or more per profile) | `input/fsh/examples/examples.fsh` |
-| Pages | `input/pagecontent/` (index, referral, conformance, downloads) |
+| Pages | `input/pagecontent/` (index, referral, notifications, conformance, downloads) |
 
 Decisions taken while building, which override older text elsewhere:
 
@@ -91,6 +91,8 @@ Keep `publisher.jar` outside this folder.
 
 - `hl7.fhir.us.core: 6.1.0` — inherit US Core wherever a profile exists.
 - `hl7.fhir.uv.cow: 1.0.0-ballot` — the referral workflow backbone; the Task conforms to COW.
+- **Subscriptions Backport is not listed directly:** COW brings it in, and a direct entry is an IG Publisher
+  error (it declares FHIR 4.0.0, this guide 4.0.1).
 - **No CARIN Blue Button** — the EOB profile was removed; do not reintroduce it. (The scope
   statement lists it as a dependency; raise that with the owner before changing anything.)
 

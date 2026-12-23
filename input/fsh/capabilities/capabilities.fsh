@@ -111,3 +111,12 @@ Usage: #definition
 * rest.resource[+].type = #Encounter
 * rest.resource[=].supportedProfile[0] = Canonical(ODEEncounter)
 * rest.resource[=].interaction[0].code = #read
+* rest.resource[+].type = #Subscription
+* rest.resource[=].extension[0].url = $expectation
+* rest.resource[=].extension[=].valueCode = #SHOULD
+* rest.resource[=].extension[+].url = $topicCanonical
+* rest.resource[=].extension[=].valueCanonical = Canonical(ode-referral-status)
+* rest.resource[=].supportedProfile[0] = $backportSubscription
+* rest.resource[=].documentation = "Referral status notifications. The subscription may be set up administratively, as Clinical Order Workflows describes, or created by the subscriber."
+* rest.resource[=].interaction[0].code = #create
+* rest.resource[=].interaction[+].code = #read

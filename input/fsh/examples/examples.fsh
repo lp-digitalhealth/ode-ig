@@ -175,3 +175,76 @@ Usage: #example
 * valueString = "Fracture line visible on the chewing surface"
 * bodySite.coding[tooth] = $tooth#30
 * derivedFrom = Reference(example-intraoral-photo)
+
+Instance: example-referral-subscription
+InstanceOf: Subscription
+Title: "Example: subscription to referral status"
+Description: "Asks to be told when the status of one patient's referrals changes. The topic address goes in criteria; the filter is an extension on it."
+Usage: #example
+* meta.profile = $backportSubscription
+* status = #active
+* reason = "Referral status changes for one patient"
+* criteria = "http://hl7.org/fhir/us/ode/SubscriptionTopic/ode-referral-status"
+* criteria.extension.url = $filterCriteria
+* criteria.extension.valueString = "Task?patient=Patient/example-patient"
+* channel.type = #rest-hook
+* channel.endpoint = "https://placer.example.org/fhir/notifications"
+* channel.payload = #application/fhir+json
+* channel.payload.extension.url = $payloadContent
+* channel.payload.extension.valueCode = #full-resource
+
+Instance: example-task-appointment-booked
+InstanceOf: ODEReferralTask
+Title: "Example: coordination Task, appointment booked"
+Description: "The coordination Task after the fulfiller accepted the referral and booked the visit."
+Usage: #example
+* identifier[referralId].value = "REF-EX-001"
+* status = #accepted
+* businessStatus = ODEReferralSubStatus#appointment-booked
+* intent = #order
+* code = $taskCode#fulfill
+* focus = Reference(example-m2d-referral-dialysis)
+* for = Reference(example-patient)
+* authoredOn = "2027-02-02T11:00:00-05:00"
+* lastModified = "2027-02-03T10:00:00-05:00"
+* owner.display = "Example dental practice"
+
+Instance: example-notification-status
+InstanceOf: Parameters
+Usage: #inline
+* meta.profile = $cowSubscriptionStatus
+* parameter[0].name = "subscription"
+* parameter[=].valueReference.identifier.system = "https://dental.example.org/subscriptions"
+* parameter[=].valueReference.identifier.value = "SUB-EX-001"
+* parameter[+].name = "topic"
+* parameter[=].valueCanonical = "http://hl7.org/fhir/us/ode/SubscriptionTopic/ode-referral-status"
+* parameter[+].name = "status"
+* parameter[=].valueCode = #active
+* parameter[+].name = "type"
+* parameter[=].valueCode = #event-notification
+* parameter[+].name = "notification-event"
+* parameter[=].part[0].name = "event-number"
+* parameter[=].part[=].valueString = "2"
+* parameter[=].part[+].name = "timestamp"
+* parameter[=].part[=].valueInstant = "2027-02-03T10:00:00-05:00"
+* parameter[=].part[+].name = "focus"
+* parameter[=].part[=].valueReference = Reference(example-task-appointment-booked)
+
+Instance: example-referral-notification
+InstanceOf: Bundle
+Title: "Example: referral status notification"
+Description: "What the fulfiller sends when an appointment is booked: the notification status and the changed Task."
+Usage: #example
+* meta.profile = $cowNotification
+* type = #history
+* timestamp = "2027-02-03T10:00:01-05:00"
+* entry[0].fullUrl = "https://dental.example.org/fhir/Parameters/example-notification-status"
+* entry[=].resource = example-notification-status
+* entry[=].request.method = #GET
+* entry[=].request.url = "https://dental.example.org/fhir/Subscription/SUB-EX-001/$status"
+* entry[=].response.status = "200"
+* entry[+].fullUrl = "https://dental.example.org/fhir/Task/example-task-appointment-booked"
+* entry[=].resource = example-task-appointment-booked
+* entry[=].request.method = #PUT
+* entry[=].request.url = "Task/example-task-appointment-booked"
+* entry[=].response.status = "200"
