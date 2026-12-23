@@ -120,3 +120,8 @@ Usage: #definition
 * rest.resource[=].documentation = "Referral status notifications. The subscription may be set up administratively, as Clinical Order Workflows describes, or created by the subscriber."
 * rest.resource[=].interaction[0].code = #create
 * rest.resource[=].interaction[+].code = #read
+* rest.operation[0].name = "submit-attachment"
+* rest.operation[=].definition = Canonical(ode-submit-attachment)
+* rest.operation[=].documentation = "The placer adds an attachment to a referral already sent."
+* rest.operation[=].extension[0].url = $expectation
+* rest.operation[=].extension[=].valueCode = #MAY

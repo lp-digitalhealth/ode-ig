@@ -19,6 +19,8 @@ This guide holds no claim or claim-submission content.
   no US Core profile and are based on FHIR R4 directly.
 - **HL7 Clinical Order Workflows 1.0.0-ballot**: the coordination Task and the cancellation
   request Task inherit the COW profiles. This guide may add to COW; it does not contradict it.
+- **Da Vinci CDex 2.0.0**: the interface for adding an attachment to a referral, and the data request for
+  a fulfiller that needs more. See [Attachments](attachments.html).
 
 ### Code systems this guide refers to but does not reproduce
 

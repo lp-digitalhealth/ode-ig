@@ -286,3 +286,72 @@ Usage: #example
 * preAuthRef = "EX-PA-0001"
 * preAuthPeriod.start = "2027-02-01"
 * preAuthPeriod.end = "2027-08-01"
+
+Instance: example-data-request
+InstanceOf: $cdexDataRequest
+Title: "Example: asking the referrer for an imaging report"
+Description: "The specialist asks the referring dentist for a report that did not come with the referral. This is the Da Vinci CDex data request; partOf ties it to the referral's coordination Task."
+Usage: #example
+* status = #requested
+* intent = #order
+* code = $cdexTemp#data-request-code
+* partOf = Reference(example-d2d-task)
+* for.reference = "Patient/example-patient"
+* authoredOn = "2027-02-04T09:00:00-05:00"
+* requester.display = "Example specialist practice"
+* owner.display = "Example general dentist"
+* reasonCode.text = "Needed before the visit"
+* input[code].type = $hrexTemp#data-code
+* input[code].valueCodeableConcept = $loinc#18748-4 "Diagnostic imaging study"
+
+Instance: example-d2d-task
+InstanceOf: ODEReferralTask
+Title: "Example: coordination Task, dental-to-dental referral"
+Description: "The coordination Task of the dental-to-dental referral after the specialist accepted it."
+Usage: #example
+* identifier[referralId].value = "REF-EX-002"
+* status = #accepted
+* businessStatus = ODEReferralSubStatus#accepted
+* intent = #order
+* code = $taskCode#fulfill
+* focus = Reference(example-d2d-referral)
+* for = Reference(example-patient)
+* authoredOn = "2027-02-03T09:30:00-05:00"
+* owner.display = "Example specialist practice"
+
+Instance: example-attachment-document
+InstanceOf: ODEReferralDocumentReference
+Title: "Example: imaging report sent after the referral"
+Description: "A short synthetic report the referring dentist sends when the specialist asks for it."
+Usage: #inline
+* status = #current
+* type = $loinc#18748-4 "Diagnostic imaging study"
+* category = http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category#clinical-note
+* subject = Reference(example-patient)
+* date = "2027-02-04T10:00:00-05:00"
+* content.attachment.contentType = #text/plain
+* content.attachment.data = "U3ludGhldGljIGltYWdpbmcgcmVwb3J0Lg=="
+
+Instance: example-submit-attachment
+InstanceOf: Parameters
+Title: "Example: adding an attachment to a referral"
+Description: "The referring dentist sends the report the specialist asked for, by posting it to $submit-attachment at the specialist's server. The parameters are those of Da Vinci CDex, with AttachTo set to referral."
+Usage: #example
+* parameter[0].name = "TrackingId"
+* parameter[=].valueIdentifier.system = "urn:ohia:referral-id"
+* parameter[=].valueIdentifier.value = "REF-EX-002"
+* parameter[+].name = "AttachTo"
+* parameter[=].valueCode = #referral
+* parameter[+].name = "ProviderId"
+* parameter[=].valueIdentifier.system = "https://example.org/fhir/provider"
+* parameter[=].valueIdentifier.value = "EX-DENTIST-01"
+* parameter[+].name = "MemberId"
+* parameter[=].valueIdentifier.system = "https://example.org/fhir/mrn"
+* parameter[=].valueIdentifier.value = "ODE-EX-0001"
+* parameter[+].name = "Attachment"
+* parameter[=].part[0].name = "Code"
+* parameter[=].part[=].valueCodeableConcept = $loinc#18748-4 "Diagnostic imaging study"
+* parameter[=].part[+].name = "Content"
+* parameter[=].part[=].resource = example-attachment-document
+* parameter[+].name = "Final"
+* parameter[=].valueBoolean = true
