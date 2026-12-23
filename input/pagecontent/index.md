@@ -13,6 +13,8 @@ This guide holds no claim or claim-submission content.
 |---|---|---|
 | Referral | Three directional referral requests, a coordination Task that follows HL7 Clinical Order Workflows (COW), a cancellation request, and an oral evaluation report | [Referral exchange](referral.html) |
 
+Five [use cases](use-cases.html) show the exchange in practice.
+
 ### What it builds on
 
 - **US Core 6.1.0**: every profile inherits a US Core profile where one exists. Task and List have

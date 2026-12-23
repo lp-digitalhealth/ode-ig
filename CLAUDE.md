@@ -33,7 +33,7 @@ HL7's rules and rejects that template's own pages (203 errors, 194 of them from 
 | Documents, photos, visits, findings | `input/fsh/profiles/clinical.fsh` |
 | Capability statements, search parameter, subscription topic | `input/fsh/capabilities/` |
 | Examples (one or more per profile) | `input/fsh/examples/examples.fsh` |
-| Pages | `input/pagecontent/` (index, referral, notifications, attachments, conformance, downloads) |
+| Pages | `input/pagecontent/` (index, referral, notifications, attachments, use cases `uc01` to `uc05`, conformance, downloads). Use-case pages: no CDT codes, no "clearance", referral exchange only |
 
 Decisions taken while building, which override older text elsewhere:
 

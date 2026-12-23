@@ -17,7 +17,7 @@ Oral Health Data Exchange (ODE) FHIR R4 Implementation Guide, published by the O
 |---|---|
 | `sushi-config.yaml` | Identity (`hl7.fhir.us.ode`), dependencies (US Core 6.1.0, COW 1.0.0-ballot, Da Vinci CDex 2.0.0), pages and menu |
 | `input/fsh/` | `aliases.fsh`, `terminology/`, `extensions/`, `profiles/` (`referral.fsh`, `workflow.fsh`, `clinical.fsh`), `capabilities/`, `examples/` |
-| `input/pagecontent/` | Narrative pages: home, referral exchange, status notifications, attachments, conformance notes and known gaps, downloads |
+| `input/pagecontent/` | Narrative pages: home, referral exchange, status notifications, attachments, use cases, conformance notes and known gaps, downloads |
 | [`CLAUDE.md`](CLAUDE.md) | The design and the authoring rules |
 | [`docs/ODE-COW-CLAIMS-IMPLEMENTATION-PLAN.md`](docs/ODE-COW-CLAIMS-IMPLEMENTATION-PLAN.md) | An older work plan written for the guide's earlier source repository; read the note at its top |
 
