@@ -33,7 +33,7 @@ HL7's rules and rejects that template's own pages (203 errors, 194 of them from 
 | Documents, photos, visits, findings | `input/fsh/profiles/clinical.fsh` |
 | Capability statements, search parameter, subscription topic | `input/fsh/capabilities/` |
 | Examples (one or more per profile) | `input/fsh/examples/examples.fsh` |
-| Pages | `input/pagecontent/` (index, referral, notifications, attachments, use cases `uc01` to `uc05`, conformance, downloads). Use-case pages: no CDT codes, no "clearance", referral exchange only |
+| Pages | `input/pagecontent/` (index, referral, notifications, attachments, consent, use cases `uc01` to `uc05`, conformance, downloads). Use-case pages: no CDT codes, no "clearance", referral exchange only |
 
 Decisions taken while building, which override older text elsewhere:
 
@@ -58,6 +58,8 @@ Decisions taken while building, which override older text elsewhere:
 - **Insurance and prior-authorization information are optional** (owner, 2026-12-23). They go in
   `ServiceRequest.insurance` (Coverage, ClaimResponse), which is not Must Support. A receiver must not
   reject a referral because they are present or missing. Information only, never submission.
+- **Consent is not carried or enforced** (owner, 2026-12-23). The sender is responsible for having the right to send.
+  State no law on the consent page without a source. Consent resources and security labels are never a reason to reject.
 - **No dental-claim (EOB) profile.** An ExplanationOfBenefit may travel as unprofiled optional
   payload; receivers must not reject it.
 - **The oral prior-authorization profile stays in `ohia-fhir-test-server`**; the guide only mentions it.

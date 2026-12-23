@@ -70,6 +70,8 @@ pages:
     title: Status notifications
   attachments.md:
     title: Attachments
+  consent.md:
+    title: Consent and sensitive data
   use-cases.md:
     title: Use cases
   uc01.md:
@@ -92,6 +94,7 @@ menu:
   Referral: referral.html
   Notifications: notifications.html
   Attachments: attachments.html
+  Consent: consent.html
   Use Cases:
     Overview: use-cases.html
     "UC01: Oral evaluation before radiation": uc01.html
