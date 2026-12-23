@@ -30,7 +30,8 @@ HL7's rules and rejects that template's own pages (203 errors, 194 of them from 
 | Extensions and the linkage invariant | `input/fsh/extensions/extensions.fsh` |
 | Referral requests, medication list | `input/fsh/profiles/referral.fsh` |
 | Tasks, oral evaluation report | `input/fsh/profiles/workflow.fsh` |
-| Capability statements, | `input/fsh/capabilities/capabilities.fsh` |
+| Documents, photos, visits, findings | `input/fsh/profiles/clinical.fsh` |
+| Capability statements, search parameter | `input/fsh/capabilities/` |
 | Examples (one or more per profile) | `input/fsh/examples/examples.fsh` |
 | Pages | `input/pagecontent/` (index, referral, conformance, downloads) |
 
@@ -49,6 +50,9 @@ Decisions taken while building, which override older text elsewhere:
 - **No dental-authored profile requires ICD-10-CM.** Diagnosis coding may be added by a medical
   author or a coding service. So `ODEDentalToMedicalReferral.reasonCode[icd10]` is optional.
 - **`ODEDentalToDentalReferral.code.coding[cdt]` is 1..\*** (the test data sends more than one).
+- **This guide leads; `HL7/ode` is a checklist** (owner, 2026-12-23). That version predates the project's
+  experience with COW and with partners. Left out of it on purpose: `$append-interim` (interim results
+  return in `Task.output`), the tooth extension, and the general diagnostic report profile.
 - **The word "clearance" is not used.** The dental side returns `ODEOralEvaluationReport`, whose
   conclusion code reports findings (no findings, treatment complete, treatment pending).
 - **No dental-claim (EOB) profile.** An ExplanationOfBenefit may travel as unprofiled optional

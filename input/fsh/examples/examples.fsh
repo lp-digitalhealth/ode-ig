@@ -115,3 +115,63 @@ Usage: #example
 * subject = Reference(example-patient)
 * date = "2027-02-02"
 * entry.item.display = "Example medication request"
+
+Instance: example-referral-document
+InstanceOf: ODEReferralDocumentReference
+Title: "Example: referral note"
+Description: "A short note sent with the dental-to-dental referral, carried inside the resource."
+Usage: #example
+* status = #current
+* type = $loinc#57133-1 "Referral note"
+* category = http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category#clinical-note "Clinical Note"
+* subject = Reference(example-patient)
+* date = "2027-02-03T09:30:00-05:00"
+* author.display = "Example general dentist"
+* content.attachment.contentType = #text/plain
+* content.attachment.data = "UGF0aWVudCByZXBvcnRzIHBhaW4gb24gYml0aW5nLiBQbGVhc2UgZXZhbHVhdGUu"
+* content.attachment.title = "Referral note"
+* context.related = Reference(example-d2d-referral)
+
+Instance: example-intraoral-photo
+InstanceOf: ODEIntraoralPhotoDocumentReference
+Title: "Example: intraoral photo sent by address"
+Description: "A photo the patient took, retrieved from the address given. The tooth is stated by the finding that is derived from it."
+Usage: #example
+* status = #current
+* type = $loinc#72170-4
+* category.text = "Clinical photograph"
+* subject = Reference(example-patient)
+* date = "2027-02-03T08:15:00-05:00"
+* author = Reference(example-patient)
+* content.attachment.contentType = #image/jpeg
+* content.attachment.url = "https://dental.example.org/fhir/Binary/example-photo-1"
+* content.attachment.title = "Lower right, tooth 30"
+* context.related = Reference(example-d2d-referral)
+
+Instance: example-visit
+InstanceOf: ODEEncounter
+Title: "Example: visit for a referral"
+Description: "The specialist's visit that followed the dental-to-dental referral."
+Usage: #example
+* status = #finished
+* class = $actCode#AMB "ambulatory"
+* type.text = "Specialist dental consultation"
+* subject = Reference(example-patient)
+* basedOn = Reference(example-d2d-referral)
+* period.start = "2027-02-10T10:00:00-05:00"
+* period.end = "2027-02-10T10:45:00-05:00"
+
+Instance: example-finding
+InstanceOf: ODEObservation
+Title: "Example: finding read from a photo"
+Description: "A finding on tooth 30 read from the intraoral photo. No established code describes it, so the code is text."
+Usage: #example
+* status = #final
+* category[us-core] = $obsCategory#exam "Exam"
+* code.text = "Visible fracture line"
+* subject = Reference(example-patient)
+* encounter = Reference(example-visit)
+* effectiveDateTime = "2027-02-10T10:20:00-05:00"
+* valueString = "Fracture line visible on the chewing surface"
+* bodySite.coding[tooth] = $tooth#30
+* derivedFrom = Reference(example-intraoral-photo)
