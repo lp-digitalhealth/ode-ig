@@ -40,6 +40,9 @@ dependencies:
   # the three ServiceRequests stay on US Core with COW conformance carried by the Task.
   # Ballot pin matches the ode-360x-adapter (COW_VERSION). Re-pin when COW publishes.
   hl7.fhir.uv.cow: 1.0.0-ballot
+  # Attachments (scope statement): the CDex data request, for a receiver that needs more information.
+  # Not 2.1.0: it brings in US Core 7.0.0, and the Publisher then builds our profiles on 7.0.0, not 6.1.0.
+  hl7.fhir.us.davinci-cdex: 2.0.0
   # REMOVED — hl7.fhir.us.carin-bb. The EOB profile (ODEDentalClaim) was deleted; nothing
   # else uses C4BB. Do not reintroduce.
   #
@@ -51,6 +54,8 @@ dependencies:
   # hl7.fhir.us.davinci-crd: 2.0.0
 
 parameters:
+  # CDex brings in other versions of US Core. Write the version into a reference wherever more than one is present.
+  pin-canonicals: pin-multiples
   show-inherited-invariants: false
   # TODO (issue 19) before HL7 publishes the guide: replace this temporary, self-generated root with the one
   # HL7 assigns (FHIR/ig-registry, oid-assignments.json), delete oids.ini and rebuild.
@@ -63,6 +68,8 @@ pages:
     title: Referral exchange
   notifications.md:
     title: Status notifications
+  attachments.md:
+    title: Attachments
   conformance.md:
     title: Conformance notes and known gaps
   downloads.md:
@@ -72,6 +79,7 @@ menu:
   Home: index.html
   Referral: referral.html
   Notifications: notifications.html
+  Attachments: attachments.html
   Conformance: conformance.html
   Artifacts: artifacts.html
   Downloads: downloads.html

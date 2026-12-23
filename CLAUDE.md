@@ -33,7 +33,7 @@ HL7's rules and rejects that template's own pages (203 errors, 194 of them from 
 | Documents, photos, visits, findings | `input/fsh/profiles/clinical.fsh` |
 | Capability statements, search parameter, subscription topic | `input/fsh/capabilities/` |
 | Examples (one or more per profile) | `input/fsh/examples/examples.fsh` |
-| Pages | `input/pagecontent/` (index, referral, notifications, conformance, downloads) |
+| Pages | `input/pagecontent/` (index, referral, notifications, attachments, conformance, downloads) |
 
 Decisions taken while building, which override older text elsewhere:
 
@@ -94,6 +94,13 @@ Keep `publisher.jar` outside this folder.
 
 - `hl7.fhir.us.core: 6.1.0` — inherit US Core wherever a profile exists.
 - `hl7.fhir.uv.cow: 1.0.0-ballot` — the referral workflow backbone; the Task conforms to COW.
+- `hl7.fhir.us.davinci-cdex: 2.0.0` — attachments (scope statement). Used for its data request Task. **Not 2.1.0:** it
+  brings in US Core 7.0.0 and the Publisher then builds our profiles on that, with 0 errors shown.
+- **Attachments use the CDex interface** (owner, 2026-12-23): `$submit-attachment` with CDex's parameter names and
+  `AttachTo` of `referral`. CDex accepts only `claim` and `preauthorization`, so `operations.fsh` defines the operation
+  until CDex adds the value; then use CDex's own definition. Placer to fulfiller only; results return in `Task.output`.
+- **ARex is an option, not a dependency** (owner, 2026-12-23): Attachment Reference Exchange, mentioned on the
+  attachments page only.
 - **Subscriptions Backport is not listed directly:** COW brings it in, and a direct entry is an IG Publisher
   error (it declares FHIR 4.0.0, this guide 4.0.1).
 - **No CARIN Blue Button** — the EOB profile was removed; do not reintroduce it. (The scope

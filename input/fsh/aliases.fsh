@@ -30,3 +30,6 @@ Alias: $cowNotification = http://hl7.org/fhir/uv/cow/StructureDefinition/cow-sub
 Alias: $cowSubscriptionStatus = http://hl7.org/fhir/uv/cow/StructureDefinition/cow-subscription-status
 Alias: $ucCoverage = http://hl7.org/fhir/us/core/StructureDefinition/us-core-coverage
 Alias: $ucOrganization = http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization
+Alias: $cdexDataRequest = http://hl7.org/fhir/us/davinci-cdex/StructureDefinition/cdex-task-data-request
+Alias: $hrexTemp = http://hl7.org/fhir/us/davinci-hrex/CodeSystem/hrex-temp
+Alias: $cdexTemp = http://hl7.org/fhir/us/davinci-cdex/CodeSystem/cdex-temp
