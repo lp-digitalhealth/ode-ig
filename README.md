@@ -21,6 +21,16 @@ Oral Health Data Exchange (ODE) FHIR R4 Implementation Guide, published by the O
 | [`CLAUDE.md`](CLAUDE.md) | The design and the authoring rules |
 | [`docs/ODE-COW-CLAIMS-IMPLEMENTATION-PLAN.md`](docs/ODE-COW-CLAIMS-IMPLEMENTATION-PLAN.md) | An older work plan written for the guide's earlier source repository; read the note at its top |
 
+## Dental diagnoses: no ICD codes
+
+ICD codes are not wanted for dental. The dentist states the diagnosis in words and recommends a procedure with a CDT code. Dental claims carry CDT codes only.
+
+The direction is an open terminology code set for dental diagnoses, with SNOMED CT as the candidate. A code would be optional, beside the text, and never required.
+
+Medical diagnoses, such as asthma or diabetes, carry their ICD-10 code, also in a dentist's record.
+
+No profile in this guide requires an ICD code for a dental diagnosis.
+
 ## Build
 
 Needs Node.js 20+ (SUSHI), Java 17+ (IG Publisher) and Ruby with Jekyll.
