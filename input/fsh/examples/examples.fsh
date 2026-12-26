@@ -49,7 +49,8 @@ Title: "Example: oral evaluation report, no findings"
 Description: "The dental provider reports that the evaluation found nothing needing treatment before the planned procedure."
 Usage: #example
 * status = #final
-* category = http://loinc.org#LP29684-5 "Radiology"
+* category = $sct#34043003 "Dental consultation and report"
+* category.text = "Dental"
 * code.text = "Oral evaluation before a medical procedure"
 * subject = Reference(example-patient)
 * effectiveDateTime = "2027-02-09T10:00:00-05:00"
@@ -62,7 +63,7 @@ Usage: #example
 Instance: example-d2d-referral
 InstanceOf: ODEDentalToDentalReferral
 Title: "Example: dental-to-dental referral"
-Description: "A general dentist refers a patient to a specialist for one tooth. The CDT coding names the code system only; no real CDT code is reproduced in this guide, so the code shown is a placeholder."
+Description: "A general dentist refers a patient to a specialist for one tooth. The CDT coding names the code system only; no real CDT code is reproduced in this guide, so the code shown is a placeholder. The reason is text, with an optional SNOMED CT code beside it."
 Usage: #example
 * extension[billingRail].valueCodeableConcept = ODEBillingRailCS#dental-benefit
 * identifier[referralId].value = "REF-EX-002"
@@ -75,6 +76,8 @@ Usage: #example
 * subject = Reference(example-patient)
 * authoredOn = "2027-02-03T09:30:00-05:00"
 * requester.display = "Example general dentist"
+* reasonCode = $sct#36202009 "Fracture of tooth"
+* reasonCode.text = "Fractured tooth"
 * insurance[0] = Reference(example-coverage)
 * insurance[+] = Reference(example-prior-authorization)
 * bodySite.coding[tooth] = $tooth#30

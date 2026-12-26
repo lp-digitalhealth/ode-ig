@@ -10,8 +10,8 @@
 | Direction | Profile | Service coding | Reason coding | Tooth |
 |---|---|---|---|---|
 | Medical to dental | [ODEMedicalToDentalReferral](StructureDefinition-ode-medical-to-dental-referral.html) | CPT or HCPCS when one applies, otherwise text | ICD-10-CM, must support | Not required |
-| Dental to dental | [ODEDentalToDentalReferral](StructureDefinition-ode-dental-to-dental-referral.html) | CDT, at least one; SNODENT should be sent when known | Not required | Required |
-| Dental to medical | [ODEDentalToMedicalReferral](StructureDefinition-ode-dental-to-medical-referral.html) | CPT or HCPCS when one applies, otherwise text | ICD-10-CM optional | Not required |
+| Dental to dental | [ODEDentalToDentalReferral](StructureDefinition-ode-dental-to-dental-referral.html) | CDT, at least one | Text; a SNOMED CT code is optional | Required |
+| Dental to medical | [ODEDentalToMedicalReferral](StructureDefinition-ode-dental-to-medical-referral.html) | CPT or HCPCS when one applies, otherwise text | Text; a SNOMED CT code is optional. ICD-10-CM is optional | Not required |
 
 All three share [ODEReferralServiceRequest](StructureDefinition-ode-referral-servicerequest.html):
 a referral identifier in the system `urn:ohia:referral-id`, `intent` of `order`, and the SNOMED CT
@@ -100,10 +100,14 @@ procedure should go ahead; that decision stays with the medical team.
 
 ### Diagnosis coding is not required of dental software
 
-Dental systems are not required to hold ICD-10-CM codes. Where a diagnosis code is needed (the
-linking diagnosis for billing, for example) it may be assigned by a medical author or by a coding
-service between the dental system and the payer. No dental-authored profile in this guide
-requires an ICD-10-CM code.
+A dentist states a dental diagnosis in words, and `reasonCode.text` is enough.
+
+- **An open code is optional.** A sender MAY add a SNOMED CT code beside the text, as in the
+  [dental-to-dental example](ServiceRequest-example-d2d-referral.html).
+- **ICD-10-CM is not asked of a dentist's system** for a dental diagnosis, also when the referral goes to
+  a medical system. If that system needs such a code, that is a matter for the bridge between the two
+  systems, not for the dentist. This guide does not define how a code is added.
+- **A medical diagnosis keeps its medical code**, also in a dentist's record: diabetes, for example.
 
 ### Eligibility for the requested service
 

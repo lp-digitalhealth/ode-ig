@@ -50,14 +50,12 @@ Profile: ODEDentalToDentalReferral
 Parent: ODEReferralServiceRequest
 Id: ode-dental-to-dental-referral
 Title: "ODE Dental-to-Dental Referral"
-Description: "A referral between dental providers. The requested service is CDT; SNODENT SHOULD be added where the system supports it. The tooth is required. Dentists do not assign diagnosis codes: the reason is text, and no ICD-10-CM coding is expected."
+Description: "A referral between dental providers. The requested service is CDT. The tooth is required. The reason is text; a SNOMED CT code MAY stand beside it. No ICD-10-CM code is expected for a dental diagnosis."
 * code.coding ^slicing.discriminator.type = #value
 * code.coding ^slicing.discriminator.path = "system"
 * code.coding ^slicing.rules = #open
-* code.coding contains cdt 1..* MS and snodent 0..*
+* code.coding contains cdt 1..* MS
 * code.coding[cdt].system = $cdt
-* code.coding[snodent].system = $snodent
-* code.coding[snodent] ^short = "SNODENT (SHOULD be populated where the dental system supports it)"
 * bodySite 1..* MS
 * bodySite.coding ^slicing.discriminator.type = #value
 * bodySite.coding ^slicing.discriminator.path = "system"
@@ -66,27 +64,26 @@ Description: "A referral between dental providers. The requested service is CDT;
 * bodySite.coding[tooth].system = $tooth
 * bodySite.coding[tooth].code 1..1
 * bodySite.coding[tooth] ^short = "Tooth, ADA Universal Tooth Designation"
-* reasonCode ^comment = "Text is sufficient. A diagnosis code, where one is needed downstream, is added by a coding service (see the ODE 360X bridge), not by the dentist."
+* reasonCode ^comment = "Text is sufficient. A SNOMED CT code MAY be added beside the text. It is never required."
 
 Profile: ODEDentalToMedicalReferral
 Parent: ODEReferralServiceRequest
 Id: ode-dental-to-medical-referral
 Title: "ODE Dental-to-Medical Referral"
-Description: "A referral from a dental provider to a medical provider. The dentist states the reason in text and attaches the screening or finding that prompted it. A CPT or HCPCS service code and an ICD-10-CM diagnosis MAY be present; where the receiving medical system needs them, a coding service adds them in transit and records that it did."
+Description: "A referral from a dental provider to a medical provider. The dentist states the reason in text and attaches the screening or finding that prompted it. A SNOMED CT code MAY stand beside a dental diagnosis. A CPT or HCPCS service code MAY be present. The dentist's system is not asked for an ICD-10-CM code for a dental diagnosis."
 * code.coding ^slicing.discriminator.type = #value
 * code.coding ^slicing.discriminator.path = "system"
 * code.coding ^slicing.rules = #open
-* code.coding contains cpt 0..1 MS and hcpcs 0..1 MS and snodent 0..1
+* code.coding contains cpt 0..1 MS and hcpcs 0..1 MS
 * code.coding[cpt].system = $cpt
 * code.coding[hcpcs].system = $hcpcs
-* code.coding[snodent].system = $snodent
-* code.coding[snodent] ^short = "SNODENT (SHOULD be populated where the dental system supports it)"
+* reasonCode ^comment = "Text is sufficient for a dental diagnosis. A SNOMED CT code MAY be added beside the text. It is never required."
 * reasonCode ^slicing.discriminator.type = #pattern
 * reasonCode ^slicing.discriminator.path = "$this"
 * reasonCode ^slicing.rules = #open
 * reasonCode contains icd10 0..*
 * reasonCode[icd10] ^patternCodeableConcept.coding.system = "http://hl7.org/fhir/sid/icd-10-cm"
-* reasonCode[icd10] ^short = "ICD-10-CM diagnosis (SHOULD be present when the referral reaches a medical system; assigned by a coding service, not the dentist)"
+* reasonCode[icd10] ^short = "ICD-10-CM diagnosis. Optional, and not asked of a dentist for a dental diagnosis"
 * supportingInfo 1..*
 * supportingInfo ^short = "The screening or finding result that prompted the referral"
 

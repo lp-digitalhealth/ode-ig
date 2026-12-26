@@ -47,8 +47,10 @@ Decisions taken while building, which override older text elsewhere:
   checks this (`RCV-5.6`) and `ohia-test-data` documents it.
 - **Tooth is a standard coding** in `bodySite.coding` (ADA Universal Tooth Designation System), not
   an extension.
-- **No dental-authored profile requires ICD-10-CM.** Diagnosis coding may be added by a medical
-  author or a coding service. So `ODEDentalToMedicalReferral.reasonCode[icd10]` is optional.
+- **No dental-authored profile requires ICD-10-CM.** An ICD-10-CM code for a medical receiver is a matter for
+  the bridge, not the dentist (owner, 2026-12-26). So
+  `ODEDentalToMedicalReferral.reasonCode[icd10]` is optional.
+- **SNODENT is not named in the profiles** (owner, 2026-12-26).
 - **`ODEDentalToDentalReferral.code.coding[cdt]` is 1..\*** (the test data sends more than one).
 - **This guide leads; `HL7/ode` is a checklist** (owner, 2026-12-23). That version predates the project's
   experience with COW and with partners. Left out of it on purpose: `$append-interim` (interim results
@@ -131,10 +133,10 @@ Keep `publisher.jar` outside this folder.
 ## Directional coding — keep these three referral profiles' slices intact
 
 - `ODEMedicalToDentalReferral` — `reasonCode[icd10]` MS, `code.coding[cpt|hcpcs]` MS, no CDT.
-- `ODEDentalToDentalReferral` — `code.coding[cdt]` 1..* MS, `code.coding[snodent]` optional (SHOULD),
+- `ODEDentalToDentalReferral` — `code.coding[cdt]` 1..* MS, text reason with SNOMED CT optional beside it,
   `bodySite.coding[tooth]` **1..1 MS**.
-- `ODEDentalToMedicalReferral` — `reasonCode[icd10]` optional (never required of a dentist), `code.coding[cpt|hcpcs]` MS, `snodent`
-  optional, screening/finding result MS in `supportingInfo`.
+- `ODEDentalToMedicalReferral` — `reasonCode[icd10]` optional (never required of a dentist), `code.coding[cpt|hcpcs]` MS, text reason
+  with SNOMED CT optional beside it, screening/finding result MS in `supportingInfo`.
 
 ## Extensions
 
