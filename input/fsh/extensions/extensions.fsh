@@ -24,7 +24,7 @@ Context: ServiceRequest, Claim
 * extension[linkedCoveredService] ^short = "The covered medical service itself: its order or procedure, or a code or text for it"
 * extension[linkedCoveredService].value[x] only Reference(ServiceRequest or Procedure) or CodeableConcept
 * extension[linkedCoveredService].value[x] 1..1
-* extension[linkingDiagnosis] ^short = "The medical diagnosis that links the two services (assigned by a medical author or by a coding service, never required of a dentist)"
+* extension[linkingDiagnosis] ^short = "The medical diagnosis that links the two services (never required of a dentist)"
 * extension[linkingDiagnosis].value[x] only CodeableConcept or Reference(Condition)
 * extension[linkingDiagnosis].value[x] 1..1
 * extension[attestation] ^short = "True when the ordering or treating clinician attests to the linkage"

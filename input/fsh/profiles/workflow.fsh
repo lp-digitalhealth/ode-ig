@@ -42,7 +42,7 @@ Profile: ODEOralEvaluationReport
 Parent: $ucDiagReportNote
 Id: ode-oral-evaluation-report
 Title: "ODE Oral Evaluation Report"
-Description: "The result a dental provider returns for an oral evaluation requested before a medical procedure. It reports what was found, including an explicit 'no findings'. It is not a clearance and not a recommendation to proceed. Referenced from the referral Task's output."
+Description: "The result a dental provider returns for an oral evaluation requested before a medical procedure. It reports what was found, including an explicit 'no findings'. It does not say whether the medical procedure should go ahead. Referenced from the referral Task's output."
 * basedOn 1..* MS
 * basedOn only Reference(ODEReferralServiceRequest)
 * conclusion MS

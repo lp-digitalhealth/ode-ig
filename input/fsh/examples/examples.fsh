@@ -28,6 +28,7 @@ Usage: #example
 * authoredOn = "2027-02-02T11:00:00-05:00"
 * requester.display = "Example nephrologist"
 * reasonCode[icd10] = $icd10#N18.6 "End stage renal disease"
+* reasonCode[icd10].text = "End-stage renal disease"
 
 Instance: example-referral-task
 InstanceOf: ODEReferralTask
@@ -49,7 +50,8 @@ Title: "Example: oral evaluation report, no findings"
 Description: "The dental provider reports that the evaluation found nothing needing treatment before the planned procedure."
 Usage: #example
 * status = #final
-* category = http://loinc.org#LP29684-5 "Radiology"
+* category = $sct#34043003 "Dental consultation and report"
+* category.text = "Dental"
 * code.text = "Oral evaluation before a medical procedure"
 * subject = Reference(example-patient)
 * effectiveDateTime = "2027-02-09T10:00:00-05:00"
@@ -62,7 +64,7 @@ Usage: #example
 Instance: example-d2d-referral
 InstanceOf: ODEDentalToDentalReferral
 Title: "Example: dental-to-dental referral"
-Description: "A general dentist refers a patient to a specialist for one tooth. The CDT coding names the code system only; no real CDT code is reproduced in this guide, so the code shown is a placeholder."
+Description: "A general dentist refers a patient to a specialist for one tooth. The CDT coding names the code system only; no real CDT code is reproduced in this guide, so the code shown is a placeholder. The reason is the dentist's own words. The SNOMED CT code beside them is optional and is for systems."
 Usage: #example
 * extension[billingRail].valueCodeableConcept = ODEBillingRailCS#dental-benefit
 * identifier[referralId].value = "REF-EX-002"
@@ -75,6 +77,8 @@ Usage: #example
 * subject = Reference(example-patient)
 * authoredOn = "2027-02-03T09:30:00-05:00"
 * requester.display = "Example general dentist"
+* reasonCode.text = "Non-restorable tooth — vertical root fracture"
+* reasonCode.coding = $sct#109762009 "Vertical fracture of root of tooth"
 * insurance[0] = Reference(example-coverage)
 * insurance[+] = Reference(example-prior-authorization)
 * bodySite.coding[tooth] = $tooth#30

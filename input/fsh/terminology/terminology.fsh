@@ -74,7 +74,7 @@ Description: "All ODE inextricable linkage categories."
 CodeSystem: ODEOralEvaluationOutcome
 Id: ode-oral-evaluation-outcome
 Title: "ODE Oral Evaluation Outcome"
-Description: "The headline result of an oral evaluation requested before a medical procedure. It reports findings; it is not a recommendation to proceed and is not a clearance."
+Description: "The headline result of an oral evaluation requested before a medical procedure. It reports findings; it does not say whether the procedure should go ahead."
 * ^caseSensitive = true
 * ^experimental = false
 * #no-findings "No findings" "The evaluation found nothing that needs dental treatment before the planned medical procedure."
