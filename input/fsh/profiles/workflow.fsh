@@ -18,7 +18,9 @@ Description: "The single coordination Task of an ODE referral. Inherits the HL7 
 * businessStatus from ODEReferralSubStatusVS (extensible)
 * statusReason MS
 * requester MS
+* requester only Reference($ucPractitioner or PractitionerRole or $ucOrganization or $ucPatient or $ucRelatedPerson or Device)
 * owner MS
+* owner only Reference($ucPractitioner or PractitionerRole or $ucOrganization or $ucCareTeam or HealthcareService or $ucPatient or Device or $ucRelatedPerson)
 * owner ^comment = "The accepting party. Populate only once ownership is established; do not populate at intake."
 * input MS
 * output MS
@@ -36,7 +38,9 @@ Description: "A placer's request to cancel a referral that already has a coordin
 * for only Reference($ucPatient)
 * statusReason MS
 * requester MS
+* requester only Reference($ucPractitioner or PractitionerRole or $ucOrganization or $ucPatient or $ucRelatedPerson or Device)
 * owner MS
+* owner only Reference($ucPractitioner or PractitionerRole or $ucOrganization or $ucCareTeam or HealthcareService or $ucPatient or Device or $ucRelatedPerson)
 
 Profile: ODEOralEvaluationReport
 Parent: $ucDiagReportNote
@@ -53,4 +57,5 @@ Description: "The result a dental provider returns for an oral evaluation reques
 * conclusionCode contains outcome 1..1 MS
 * conclusionCode[outcome] from ODEOralEvaluationOutcomeVS (required)
 * conclusionCode[outcome] ^short = "no-findings | findings-treatment-complete | findings-treatment-pending"
+* resultsInterpreter only Reference($ucPractitioner or PractitionerRole or $ucOrganization or $ucCareTeam)
 * result ^short = "Individual findings, as text-only Observations where the dental system does not code them"

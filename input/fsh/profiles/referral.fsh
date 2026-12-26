@@ -21,7 +21,9 @@ Description: "What every ODE referral request carries, whatever its direction. I
 * category[referral] = $sct#103696004
 * code ^comment = "A code is not always available. Where no established code describes the requested service, populate code.text only; never fabricate a coding."
 * requester 1..1 MS
+* requester only Reference($ucPractitioner or PractitionerRole or $ucOrganization or $ucPatient or $ucRelatedPerson or Device)
 * performer MS
+* performer only Reference($ucPractitioner or PractitionerRole or $ucOrganization or $ucCareTeam or HealthcareService or $ucPatient or Device or $ucRelatedPerson)
 * reasonCode MS
 * reasonCode ^comment = "If the clinician wrote a description, it goes in text and SHALL be kept as written. A code is added beside it, never in its place."
 * reasonReference MS
@@ -100,5 +102,6 @@ Description: "A patient's medication list sent with a referral. Base FHIR List (
 * subject 1..1 MS
 * subject only Reference($ucPatient)
 * date MS
+* source only Reference($ucPractitioner or PractitionerRole or $ucPatient or Device)
 * entry MS
 * entry.item only Reference($ucMedicationRequest or MedicationStatement)
