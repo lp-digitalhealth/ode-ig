@@ -23,6 +23,7 @@ Description: "What every ODE referral request carries, whatever its direction. I
 * requester 1..1 MS
 * performer MS
 * reasonCode MS
+* reasonCode ^comment = "If the clinician wrote a description, it goes in text and SHALL be kept as written. A code is added beside it, never in its place."
 * reasonReference MS
 * insurance ^short = "Optional. The patient's insurance (Coverage) and any prior authorization or predetermination already decided (ClaimResponse)"
 * insurance ^comment = "A sender SHOULD send what it knows. A Coverage SHOULD conform to US Core Coverage. A receiver SHALL NOT reject a referral because this element is present, absent or incomplete."
@@ -64,7 +65,7 @@ Description: "A referral between dental providers. The requested service is CDT.
 * bodySite.coding[tooth].system = $tooth
 * bodySite.coding[tooth].code 1..1
 * bodySite.coding[tooth] ^short = "Tooth, ADA Universal Tooth Designation"
-* reasonCode ^comment = "Text is sufficient. A SNOMED CT code MAY be added beside the text. It is never required."
+* reasonCode ^comment = "The clinician's own words go in text and SHALL be kept as written. Text is sufficient. A SNOMED CT code MAY be added beside it, for systems. It is never required."
 
 Profile: ODEDentalToMedicalReferral
 Parent: ODEReferralServiceRequest
@@ -77,7 +78,7 @@ Description: "A referral from a dental provider to a medical provider. The denti
 * code.coding contains cpt 0..1 MS and hcpcs 0..1 MS
 * code.coding[cpt].system = $cpt
 * code.coding[hcpcs].system = $hcpcs
-* reasonCode ^comment = "Text is sufficient for a dental diagnosis. A SNOMED CT code MAY be added beside the text. It is never required."
+* reasonCode ^comment = "The clinician's own words go in text and SHALL be kept as written. Text is sufficient for a dental diagnosis. A SNOMED CT code MAY be added beside it, for systems. It is never required."
 * reasonCode ^slicing.discriminator.type = #pattern
 * reasonCode ^slicing.discriminator.path = "$this"
 * reasonCode ^slicing.rules = #open

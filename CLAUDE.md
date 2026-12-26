@@ -50,6 +50,8 @@ Decisions taken while building, which override older text elsewhere:
 - **No dental-authored profile requires ICD-10-CM.** An ICD-10-CM code for a medical receiver is a matter for
   the bridge, not the dentist (owner, 2026-12-26). So
   `ODEDentalToMedicalReferral.reasonCode[icd10]` is optional.
+- **The clinician's original words are always kept** (owner, 2026-12-26), in the guide's examples and in every use case.
+  Codes and their official names are for informaticists: beside the words, never in their place. A dentist is never made to code.
 - **SNODENT is not named in the profiles** (owner, 2026-12-26).
 - **`ODEDentalToDentalReferral.code.coding[cdt]` is 1..\*** (the test data sends more than one).
 - **This guide leads; `HL7/ode` is a checklist** (owner, 2026-12-23). That version predates the project's

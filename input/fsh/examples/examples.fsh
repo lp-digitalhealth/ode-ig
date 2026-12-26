@@ -63,7 +63,7 @@ Usage: #example
 Instance: example-d2d-referral
 InstanceOf: ODEDentalToDentalReferral
 Title: "Example: dental-to-dental referral"
-Description: "A general dentist refers a patient to a specialist for one tooth. The CDT coding names the code system only; no real CDT code is reproduced in this guide, so the code shown is a placeholder. The reason is text, with an optional SNOMED CT code beside it."
+Description: "A general dentist refers a patient to a specialist for one tooth. The CDT coding names the code system only; no real CDT code is reproduced in this guide, so the code shown is a placeholder. The reason is the dentist's own words. The SNOMED CT code beside them is optional and is for systems."
 Usage: #example
 * extension[billingRail].valueCodeableConcept = ODEBillingRailCS#dental-benefit
 * identifier[referralId].value = "REF-EX-002"
@@ -76,8 +76,8 @@ Usage: #example
 * subject = Reference(example-patient)
 * authoredOn = "2027-02-03T09:30:00-05:00"
 * requester.display = "Example general dentist"
-* reasonCode = $sct#36202009 "Fracture of tooth"
-* reasonCode.text = "Fractured tooth"
+* reasonCode.text = "Non-restorable tooth — vertical root fracture"
+* reasonCode.coding = $sct#109762009 "Vertical fracture of root of tooth"
 * insurance[0] = Reference(example-coverage)
 * insurance[+] = Reference(example-prior-authorization)
 * bodySite.coding[tooth] = $tooth#30

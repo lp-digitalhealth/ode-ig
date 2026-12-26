@@ -102,7 +102,9 @@ procedure should go ahead; that decision stays with the medical team.
 
 A dentist states a dental diagnosis in words, and `reasonCode.text` is enough.
 
-- **An open code is optional.** A sender MAY add a SNOMED CT code beside the text, as in the
+- **The clinician's words are kept.** Every system that passes a referral on SHALL keep the clinician's
+  description as written. A code, or a code's official name, never replaces it. This holds in every direction.
+- **An open code is optional.** Codes are for systems. A sender MAY add a SNOMED CT code beside the text, as in the
   [dental-to-dental example](ServiceRequest-example-d2d-referral.html).
 - **ICD-10-CM is not asked of a dentist's system** for a dental diagnosis, also when the referral goes to
   a medical system. If that system needs such a code, that is a matter for the bridge between the two
