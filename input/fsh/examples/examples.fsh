@@ -113,14 +113,40 @@ Usage: #example
 Instance: example-medication-list
 InstanceOf: ODEMedicationList
 Title: "Example: medication list"
-Description: "A medication list sent with a referral."
+Description: "A medication list sent with a referral. One medication is a MedicationRequest, the other, a blood thinner, a MedicationStatement. A receiver that looks in only one place misses one of them."
 Usage: #example
 * status = #current
 * mode = #snapshot
 * code = $loinc#10160-0 "History of Medication use Narrative"
 * subject = Reference(example-patient)
 * date = "2027-02-02"
-* entry.item.display = "Example medication request"
+* entry[0].item = Reference(example-medication-request)
+* entry[+].item = Reference(example-medication-statement)
+
+Instance: example-medication-request
+InstanceOf: $ucMedicationRequest
+Title: "Example: medication as a request"
+Description: "A medication the sending practice prescribed."
+Usage: #example
+* status = #active
+* intent = #order
+* medicationCodeableConcept = $rxnorm#1152291 "amlodipine Oral Product"
+* medicationCodeableConcept.text = "Amlodipine"
+* subject = Reference(example-patient)
+* authoredOn = "2027-01-12"
+* requester.display = "Example nephrologist"
+
+Instance: example-medication-statement
+InstanceOf: MedicationStatement
+Title: "Example: medication as a statement"
+Description: "A blood thinner the patient says she takes. US Core 6.1.0 has no profile for this resource."
+Usage: #example
+* status = #active
+* medicationCodeableConcept = $rxnorm#1163766 "clopidogrel Oral Product"
+* medicationCodeableConcept.text = "Clopidogrel (Plavix)"
+* subject = Reference(example-patient)
+* dateAsserted = "2027-02-02"
+* informationSource = Reference(example-patient)
 
 Instance: example-referral-document
 InstanceOf: ODEReferralDocumentReference
@@ -359,3 +385,32 @@ Usage: #example
 * parameter[=].part[=].resource = example-attachment-document
 * parameter[+].name = "Final"
 * parameter[=].valueBoolean = true
+
+Instance: example-provenance-sent
+InstanceOf: $ucProvenance
+Title: "Example: who wrote and who sent a referral"
+Description: "Travels in the same Bundle as the dental-to-dental referral. The dentist wrote it; the dentist's practice sent it."
+Usage: #example
+* target = Reference(example-d2d-referral)
+* recorded = "2027-02-03T09:30:00-05:00"
+* agent[ProvenanceAuthor].type = $provenanceAgent#author
+* agent[ProvenanceAuthor].who.display = "Example general dentist"
+* agent[ProvenanceAuthor].onBehalfOf.display = "Example dental practice"
+* agent[ProvenanceTransmitter].type = $ucProvenanceAgent#transmitter
+* agent[ProvenanceTransmitter].who.display = "Example dental practice"
+
+Instance: example-provenance-converted
+InstanceOf: $ucProvenance
+Title: "Example: who wrote, sent and converted a referral"
+Description: "The medical-to-dental referral left the sender in another format, and a bridge converted it to FHIR. The author is still the nephrologist. The bridge names itself as the assembler."
+Usage: #example
+* target = Reference(example-m2d-referral-dialysis)
+* recorded = "2027-02-02T11:00:05-05:00"
+* agent[ProvenanceAuthor].type = $provenanceAgent#author
+* agent[ProvenanceAuthor].who.display = "Example nephrologist"
+* agent[ProvenanceAuthor].onBehalfOf.display = "Example nephrology practice"
+* agent[ProvenanceTransmitter].type = $ucProvenanceAgent#transmitter
+* agent[ProvenanceTransmitter].who.display = "Example nephrology practice"
+* agent[2].type = $provenanceAgent#assembler
+* agent[2].who.display = "Example referral bridge"
+* agent[2].onBehalfOf.display = "Example health information exchange"

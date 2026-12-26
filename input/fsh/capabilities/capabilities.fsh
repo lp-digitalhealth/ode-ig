@@ -12,7 +12,7 @@ Usage: #definition
 * format[0] = #json
 * imports = "http://hl7.org/fhir/us/core/CapabilityStatement/us-core-client"
 * rest.mode = #client
-* rest.documentation = "A placer sends a referral as one transaction Bundle holding the ServiceRequest, its coordination Task and the resources they reference. It SHALL keep the ServiceRequest as its own record and is the only party that changes it."
+* rest.documentation = "A placer sends a referral as one transaction Bundle holding the ServiceRequest, its coordination Task and the resources they reference. It SHALL keep the ServiceRequest as its own record and is the only party that changes it. A receiver of medications SHALL look in both MedicationRequest and MedicationStatement."
 * rest.interaction.code = #transaction
 * rest.resource[0].type = #ServiceRequest
 * rest.resource[=].supportedProfile[0] = Canonical(ODEMedicalToDentalReferral)
@@ -47,6 +47,12 @@ Usage: #definition
 * rest.resource[+].type = #Encounter
 * rest.resource[=].supportedProfile[0] = Canonical(ODEEncounter)
 * rest.resource[=].interaction[0].code = #read
+* rest.resource[+].type = #Provenance
+* rest.resource[=].extension[0].url = $expectation
+* rest.resource[=].extension[=].valueCode = #SHOULD
+* rest.resource[=].supportedProfile[0] = $ucProvenance
+* rest.resource[=].documentation = "Who wrote, sent and converted the referral, sent in the same Bundle. Recommended, not required."
+* rest.resource[=].interaction[0].code = #create
 
 Instance: ode-referral-fulfiller
 InstanceOf: CapabilityStatement
@@ -62,7 +68,7 @@ Usage: #definition
 * format[0] = #json
 * imports = "http://hl7.org/fhir/us/core/CapabilityStatement/us-core-server"
 * rest.mode = #server
-* rest.documentation = "A fulfiller accepts a referral transaction Bundle and answers with a transaction-response Bundle, or an OperationOutcome on failure. It SHALL NOT reject a Bundle because it carries resources this guide does not profile. It updates the coordination Task and never the placer's ServiceRequest. The fulfiller treats the referral request it received as a read-only copy; it may be an intermediary acting for a practice whose own software does not speak FHIR."
+* rest.documentation = "A fulfiller accepts a referral transaction Bundle and answers with a transaction-response Bundle, or an OperationOutcome on failure. It SHALL NOT reject a Bundle because it carries resources this guide does not profile. It updates the coordination Task and never the placer's ServiceRequest. The fulfiller treats the referral request it received as a read-only copy; it may be an intermediary acting for a practice whose own software does not speak FHIR. A receiver of medications SHALL look in both MedicationRequest and MedicationStatement."
 * rest.interaction.code = #transaction
 * rest.resource[0].type = #ServiceRequest
 * rest.resource[=].supportedProfile[0] = Canonical(ODEMedicalToDentalReferral)

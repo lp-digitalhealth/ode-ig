@@ -75,6 +75,47 @@ A fulfiller SHALL support searching ServiceRequest and Task by referral identifi
 standard parameter: `identifier=urn:ohia:referral-id|[value]`. It MAY also support the shorter
 [`referral-id`](SearchParameter-ode-referral-id.html), which returns the same resources.
 
+### Medications
+
+A medication list ([ODEMedicationList](StructureDefinition-ode-medication-list.html)) says what the patient
+takes. FHIR has two resources for a medication, and real systems use either one:
+
+| Resource | US Core 6.1.0 |
+|---|---|
+| MedicationRequest: a prescription, or a medication the patient reports | Has a profile. A MedicationRequest in the list SHALL conform to [US Core MedicationRequest](http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-medicationrequest.html) |
+| MedicationStatement: a statement that the patient takes a medication | Has no profile. The resource follows base FHIR R4 |
+
+- A sender MAY use either one, or both in one list.
+- **A receiver SHALL look in both**, whether or not they come in a list. A receiver that reads only one
+  of them can miss a medication, such as a blood thinner, before a tooth is taken out.
+- A receiver SHALL NOT read a missing list, or an empty one, as "takes no medication".
+
+Example: [a list with one of each](List-example-medication-list.html).
+
+### Who wrote, sent and converted a referral
+
+A dentist or physician who receives a referral wants to know whose words it holds, above all when
+another system converted it on the way. A Provenance resource, sent in the same Bundle, says so.
+
+**This is recommended, not required.** A sender SHOULD include it. A receiver SHALL NOT reject a referral because it
+is missing or incomplete. This is about sending it with a referral: US Core's own rules for servers still apply.
+
+| Question | `Provenance.agent.type` | Who |
+|---|---|---|
+| Who wrote it | `author` | The clinician, on behalf of the practice |
+| Who sent it | `transmitter` | The practice, or the exchange that passed it on |
+| Who converted it | `assembler` | The bridge or service that turned another format into FHIR, on behalf of whoever runs it. Only when that happened |
+
+- It SHOULD conform to [US Core Provenance](http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-provenance.html).
+  `target` includes the referral request. When `who` is a Practitioner or a Device, US Core requires
+  `onBehalfOf`.
+- A system that converts a referral is never its author. It SHOULD name itself as the assembler, and the
+  author stays the clinician.
+- A system that does not know the author leaves the author out. It never guesses.
+
+Examples: [written and sent](Provenance-example-provenance-sent.html),
+[written, sent and converted](Provenance-example-provenance-converted.html).
+
 ### Status
 
 `Task.status` uses the FHIR Task states as COW describes them. `Task.businessStatus` is bound
@@ -169,7 +210,7 @@ This guide defines no modifier extensions.
 
 A referral Bundle may carry resources this guide does not profile, such as an
 ExplanationOfBenefit showing dental benefits used. A fulfiller SHALL NOT reject a Bundle for that
-reason. Such content is optional payload: this guide sets no rules for it and does not depend on
+reason. Such content is optional payload: unless this page says otherwise, this guide sets no rules for it and does not depend on
 the guides that define it. A [medication list](StructureDefinition-ode-medication-list.html) is
 profiled here because partners already exchange it.
 

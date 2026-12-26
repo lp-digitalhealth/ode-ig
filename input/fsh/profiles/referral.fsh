@@ -92,7 +92,7 @@ Profile: ODEMedicationList
 Parent: List
 Id: ode-medication-list
 Title: "ODE Medication List"
-Description: "A patient's medication list sent with a referral. Base FHIR List (US Core has no List profile)."
+Description: "A patient's medication list sent with a referral. Base FHIR List (US Core has no List profile). An entry is a MedicationRequest or a MedicationStatement, and a receiver SHALL look in both: a receiver that reads only one of them can miss a medication, such as a blood thinner."
 * status MS
 * mode MS
 * code 1..1 MS
@@ -102,3 +102,5 @@ Description: "A patient's medication list sent with a referral. Base FHIR List (
 * date MS
 * entry MS
 * entry.item only Reference($ucMedicationRequest or MedicationStatement)
+* entry.item ^short = "A MedicationRequest or a MedicationStatement. A receiver looks in both"
+* entry.item ^comment = "US Core 6.1.0 has a profile for MedicationRequest only. A MedicationStatement follows base FHIR R4."
