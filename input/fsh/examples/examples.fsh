@@ -28,6 +28,7 @@ Usage: #example
 * authoredOn = "2027-02-02T11:00:00-05:00"
 * requester.display = "Example nephrologist"
 * reasonCode[icd10] = $icd10#N18.6 "End stage renal disease"
+* reasonCode[icd10].text = "End-stage renal disease"
 
 Instance: example-referral-task
 InstanceOf: ODEReferralTask
