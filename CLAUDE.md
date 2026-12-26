@@ -59,6 +59,9 @@ Decisions taken while building, which override older text elsewhere:
   return in `Task.output`), the tooth extension, and the general diagnostic report profile.
 - **The word "clearance" is not used.** The dental side returns `ODEOralEvaluationReport`, whose
   conclusion code reports findings (no findings, treatment complete, treatment pending).
+- **Provenance is recommended, not required** (owner, 2026-12-26): US Core Provenance, with author, transmitter and, when a system converted
+  the referral, assembler. No profile of our own.
+- **`MedicationRequest` and `MedicationStatement` both stay** (owner, 2026-12-26), and every receiver looks in both.
 - **Insurance and prior-authorization information are optional** (owner, 2026-12-23). They go in
   `ServiceRequest.insurance` (Coverage, ClaimResponse), which is not Must Support. A receiver must not
   reject a referral because they are present or missing. Information only, never submission.
