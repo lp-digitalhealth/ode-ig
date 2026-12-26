@@ -69,6 +69,30 @@ These travel with the referral (`ServiceRequest.supportingInfo`) or come back on
 - **Which tooth a photo shows** is stated by an ODEObservation that names the tooth in `bodySite`
   and points at the photo in `derivedFrom`. FHIR R4 DocumentReference has no place for a tooth.
 
+### Patients, clinicians and organizations
+
+The requester, performer and patient of a referral, the requester and owner of its Task, and the authors and performers
+of the records this guide profiles conform to US Core:
+
+| Who | US Core profile |
+|---|---|
+| The patient | [Patient](http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-patient.html) |
+| A clinician | [Practitioner](http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-practitioner.html) |
+| A practice, hospital or payer | [Organization](http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-organization.html) |
+| A parent, guardian or other related person | [RelatedPerson](http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-relatedperson.html) |
+| A care team | [CareTeam](http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-careteam.html) |
+
+**A clinician at a practice (PractitionerRole).** US Core's profile requires a phone number, an email address or an
+endpoint. A referral that comes from another format often has none. So this guide asks for plain FHIR
+PractitionerRole wherever US Core does not require its own profile, as US Core does for the requester. A sender SHOULD
+conform to [US Core PractitionerRole](http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-practitionerrole.html)
+when it has the contact details. For the author of a document, for example, US Core does require it.
+
+Devices and healthcare services have no US Core profile for this purpose and stay as FHIR defines them.
+
+A sender that cannot meet the Practitioner or Organization profile MAY send a plain PractitionerRole as above, or
+give only the name in the reference's `display`. It never makes up an identifier or a phone number to fill a profile.
+
 ### Finding a referral
 
 A fulfiller SHALL support searching ServiceRequest and Task by referral identifier with the

@@ -118,6 +118,9 @@ Keep `publisher.jar` outside this folder.
 - **COW basing:** `ODEReferralTask` inherits the COW Task profile. The three directional
   ServiceRequests stay parented on **US Core**, with COW conformance carried by the Task (this is
   decision D1's default; do not reparent the ServiceRequests onto COW without an explicit decision).
+- **References to patients, clinicians and organizations** (2026-12-26) name the US Core profile, also where US Core or COW
+  leaves the base type. Exception: `PractitionerRole` stays base where US Core does not require its own, because that
+  needs a phone or endpoint, which a converted 360X referral often lacks (all seven bridge files failed). A name only goes in `display`.
 - **Aliases are global** — add to `input/fsh/aliases.fsh`, never inline.
 - **Terminology namespace** (owner, 2026-12-22; replaces the earlier `ohia-codes.org` rule):
   CodeSystems and ValueSets publish under the guide's address, `http://hl7.org/fhir/us/ode`. Set no

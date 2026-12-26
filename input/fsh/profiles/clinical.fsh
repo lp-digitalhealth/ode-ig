@@ -3,6 +3,8 @@ Parent: $ucDocRef
 Id: ode-referral-documentreference
 Title: "ODE Referral DocumentReference"
 Description: "A document or image sent with a referral or returned on it: a note, a report, a radiograph export. Inherits US Core DocumentReference. The content travels inside the resource (attachment.data) or by address (attachment.url). DICOM studies are described by an ImagingStudy, not carried here."
+* authenticator only Reference($ucPractitioner or PractitionerRole or $ucOrganization)
+* custodian only Reference($ucOrganization)
 * content.attachment.contentType 1..1 MS
 * content.attachment.data ^short = "The content itself, for small files. Either data or url is present"
 * content.attachment.url ^short = "Where the content can be retrieved, for larger files. Either data or url is present"
@@ -38,6 +40,7 @@ Id: ode-observation
 Title: "ODE Observation"
 Description: "A clinical finding sent with a referral or returned on it. Inherits US Core Observation Clinical Result. The tooth, when the finding concerns one, is a standard coding in bodySite."
 * code ^comment = "Where no established code describes the finding, populate code.text only; never fabricate a coding."
+* performer only Reference($ucPractitioner or PractitionerRole or $ucOrganization or $ucCareTeam or $ucPatient or $ucRelatedPerson)
 * encounter MS
 * encounter only Reference($ucEncounter)
 * bodySite MS
