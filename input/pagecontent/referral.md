@@ -84,14 +84,14 @@ of the records this guide profiles conform to US Core:
 
 **A clinician at a practice (PractitionerRole).** US Core's profile requires a phone number, an email address or an
 endpoint. A referral that comes from another format often has none. So this guide asks for plain FHIR
-PractitionerRole on the referral, its Task and the medication list, as US Core does for the requester. A sender SHOULD
+PractitionerRole wherever US Core does not require its own profile, as US Core does for the requester. A sender SHOULD
 conform to [US Core PractitionerRole](http://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-practitionerrole.html)
-when it has the contact details. Where US Core requires that profile, as for the author of a document, it still applies.
+when it has the contact details. For the author of a document, for example, US Core does require it.
 
 Devices and healthcare services have no US Core profile for this purpose and stay as FHIR defines them.
 
-A sender that does not have what a profile requires gives the name in the reference's `display` and points at no
-resource. It never makes up an identifier or a phone number to fill a profile.
+A sender that cannot meet the Practitioner or Organization profile MAY send a plain PractitionerRole as above, or
+give only the name in the reference's `display`. It never makes up an identifier or a phone number to fill a profile.
 
 ### Finding a referral
 
