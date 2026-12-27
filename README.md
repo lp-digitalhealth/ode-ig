@@ -57,9 +57,9 @@ Open `output/qa.html` for the result. The pages are under `output/en/`. The pack
 
 ## Known state of the test data against this guide
 
-HL7's validator checks every FHIR file in `ohia-test-data` against this guide, in the build of that repository: on each pull request that changes one, and on `main`. The build names one commit of this guide, today `a1f81c4`. A change here is checked there only after that commit is moved.
+HL7's validator checks every FHIR file of the Connectathon data in `ohia-test-data` (`2026-CMS-Connectathon/fhir-resources/`) against this guide, in the build of that repository: on each pull request that changes one, and on `main`. The build names one commit of this guide, today `a1f81c4`. A change here is checked there only after that commit is moved.
 
-- **No error comes from this guide.** The known errors are listed, with the reason, in [`accepted.json`](https://github.com/lp-digitalhealth/ohia-test-data/blob/main/2026-CMS-Connectathon/validation/accepted.json). They come from the payer profiles: CDT codes in prior authorization requests, which Da Vinci's profile does not list yet, and claim records of one use case (UC07) against CARIN Blue Button.
+- **No error comes from this guide.** The known errors are listed, with the reason, in [`accepted.json`](https://github.com/lp-digitalhealth/ohia-test-data/blob/main/2026-CMS-Connectathon/validation/accepted.json). They come from the payer profiles: CDT codes in prior authorization requests, which Da Vinci's profile does not list yet, and payer records of one use case (UC07) against CARIN Blue Button. 16 of the UC07 errors are still to be repaired.
 - The [360X bridge](https://github.com/lp-digitalhealth/ode-360x-adapter) checks the referrals that it writes against the same commit in its own build.
 
 ## Related repositories
