@@ -57,7 +57,10 @@ Open `output/qa.html` for the result. The pages are under `output/en/`. The pack
 
 ## Known state of the test data against this guide
 
-Before the move to the HL7 addresses, the 45 referral, Task, report and list fixtures in `ohia-test-data` that claim an ODE profile were validated against the built package on 2026-12-22 (data commit `e7b7764`, terminology server off): all pass with 0 errors.
+HL7's validator checks every FHIR file in `ohia-test-data` against this guide, in the build of that repository: on each pull request that changes one, and on `main`. The build names one commit of this guide, today `a1f81c4`. A change here is checked there only after that commit is moved.
+
+- **No error comes from this guide.** The known errors are listed, with the reason, in [`accepted.json`](https://github.com/lp-digitalhealth/ohia-test-data/blob/main/2026-CMS-Connectathon/validation/accepted.json). They come from the payer profiles: CDT codes in prior authorization requests, which Da Vinci's profile does not list yet, and claim records of one use case (UC07) against CARIN Blue Button.
+- The [360X bridge](https://github.com/lp-digitalhealth/ode-360x-adapter) checks the referrals that it writes against the same commit in its own build.
 
 ## Related repositories
 
